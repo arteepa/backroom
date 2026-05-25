@@ -19,6 +19,7 @@ function mapSpace(row: {
   active_pricing_type: "full_day";
   description: string;
   id: string;
+  included_amenities: string;
   name: string;
   private_address: string;
   public_location: string;
@@ -30,6 +31,7 @@ function mapSpace(row: {
   return {
     description: row.description,
     id: row.id,
+    includedAmenities: row.included_amenities,
     name: row.name,
     pricing: {
       amount: Number(row.active_pricing_amount),

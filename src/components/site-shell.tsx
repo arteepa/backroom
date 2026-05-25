@@ -6,36 +6,18 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   const { profile } = await getSessionContext();
 
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-border/80 bg-background/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Link className="text-lg font-bold tracking-tight text-text" href="/">
+    <div className="flex min-h-screen flex-col">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+      <footer className="border-t border-border/50">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <Link className="font-medium text-text-muted hover:text-text" href="/">
             backroom
           </Link>
-          <nav className="flex items-center gap-2 text-sm font-semibold text-text-muted">
-            <Link className="rounded-xl px-3 py-2 hover:bg-surface-muted hover:text-text" href="/">
-              Espacio
-            </Link>
-            {profile ? (
-              <>
-                <Link className="rounded-xl px-3 py-2 hover:bg-surface-muted hover:text-text" href="/request">
-                  Solicitar
-                </Link>
-                {profile.role === "admin" ? (
-                  <Link className="rounded-xl px-3 py-2 hover:bg-surface-muted hover:text-text" href="/admin">
-                    Admin
-                  </Link>
-                ) : null}
-              </>
-            ) : (
-              <Link className="rounded-xl px-3 py-2 hover:bg-surface-muted hover:text-text" href="/login">
-                Entrar
-              </Link>
-            )}
+          <p>an operating system for physical spaces.</p>
           </nav>
         </div>
-      </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+      </footer>
     </div>
   );
 }

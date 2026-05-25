@@ -84,6 +84,9 @@ Initial palette:
 | `primary` | `#2F5D50` | Primary actions, selected states |
 | `primary-hover` | `#25493F` | Primary hover |
 | `primary-subtle` | `#E6F0EA` | Primary soft background |
+| `on-primary` | `#FFFFFF` | Text on primary buttons and filled primary actions |
+| `on-destructive` | `#FFFFFF` | Text on destructive buttons |
+| `on-whatsapp` | `#FFFFFF` | Text on WhatsApp buttons |
 | `accent` | `#C67A3A` | Warm accent, highlights |
 | `focus` | `#1D6F61` | Focus rings |
 | `danger` | `#B42318` | Destructive actions and errors |
@@ -146,7 +149,7 @@ Use one shared `Button` component with variants and sizes.
 
 Variants:
 
-- Primary: main action on a screen, such as Request booking, Accept request, Save changes.
+- Primary: main action on a screen, such as Request booking, Accept request, Save changes. Uses `on-primary` white text on the `primary` background.
 - Secondary: supportive action, such as View guide, Copy message, Open booking.
 - Ghost: low-emphasis navigation or optional action.
 - Destructive: reject, cancel, delete, or irreversible actions.
@@ -198,6 +201,8 @@ Rules:
 
 Use cards as quiet containers, not decorative tiles.
 
+On mobile, prefer flat list sections with dividers instead of bordered cards. Use `SectionList`, `SectionListItem`, `ListRow`, and `ContentSection` for renter-facing summary content. Keep bordered cards from `lg` breakpoint upward.
+
 Card types:
 
 - Summary card: key facts such as date, price, status, and contact path.
@@ -206,7 +211,7 @@ Card types:
 - Admin record card: booking or request overview.
 - Alert card: conflict, error, or success context.
 
-Base style:
+Base style (desktop):
 
 - `surface` background
 - `border` border
@@ -214,12 +219,40 @@ Base style:
 - 16px to 24px padding
 - Minimal shadow or no shadow
 
+Mobile list style:
+
+- No outer border, radius, or shadow on summary sections
+- `divide-y` with `border` color between rows
+- Fixed-width media slot on the left (icon or avatar), text block on the right
+- Bold title with muted description below
+- Vertical padding around 20px per row
+
 Rules:
 
 - Put the most important status and date near the top.
-- Use dividers sparingly. Prefer spacing and headings.
+- On mobile, use horizontal dividers between related facts instead of stacking separate cards.
+- On desktop, cards can still group related facts with spacing and headings.
 - Avoid cards inside cards unless the nested card is a distinct status or alert.
 - Admin cards can be denser than public cards, but should still use the same system.
+
+## List Sections
+
+Use list sections for scannable mobile content such as space facts, guide highlights, and availability rows.
+
+Components:
+
+- `SectionList`: vertical stack with dividers on mobile; can switch to grid on larger breakpoints
+- `SectionListItem`: one row or panel; gains card styling from `lg` when used in a grid
+- `ListRow`: icon or media on the left, bold title and muted description on the right
+- `ContentSection`: section title and description with list or card content inside
+- `SectionDivider`: standalone horizontal rule when needed outside a list
+
+Rules:
+
+- Keep the media column at 48px and vertically align it with the text block.
+- Use sentence-case titles and short supporting descriptions.
+- Reserve icons for quick scanning; do not rely on icon color alone for meaning.
+- Desktop layouts may keep simpler text blocks inside cards when icons add noise.
 
 ## Badges
 
@@ -351,6 +384,10 @@ Build these reusable components before duplicating UI inside screens:
 - `Checkbox`
 - `FormField`
 - `Card`
+- `SectionList`
+- `SectionListItem`
+- `ListRow`
+- `ContentSection`
 - `Badge`
 - `Alert`
 - `EmptyState`

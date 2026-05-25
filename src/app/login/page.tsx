@@ -1,6 +1,6 @@
 import { requestMagicLink } from "@/app/actions";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormField, Input } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
@@ -45,9 +45,9 @@ export default async function LoginPage({
             <FormField label="Correo">
               <Input autoComplete="email" name="email" placeholder="tu@correo.com" required type="email" />
             </FormField>
-            <Button className="w-full" type="submit">
+            <SubmitButton className="w-full" pendingLabel="Enviando...">
               Enviar magic link
-            </Button>
+            </SubmitButton>
           </form>
         </Card>
       </div>

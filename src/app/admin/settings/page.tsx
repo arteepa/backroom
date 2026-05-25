@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { updateSpaceSettings } from "@/app/actions";
 import { Alert } from "@/components/ui/alert";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormField, Input, Select, Textarea } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
@@ -60,6 +61,9 @@ export default async function AdminSettingsPage({
             <FormField label="Descripción">
               <Textarea defaultValue={space.description} name="description" required />
             </FormField>
+            <FormField label="Qué incluye">
+              <Textarea defaultValue={space.includedAmenities} name="includedAmenities" required />
+            </FormField>
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField label="Ubicación pública">
                 <Input defaultValue={space.publicLocation} name="publicLocation" required />
@@ -97,9 +101,9 @@ export default async function AdminSettingsPage({
             <FormField label="Mensaje prellenado">
               <Input defaultValue={space.whatsapp.prefilledMessage} name="whatsappPrefilledMessage" required />
             </FormField>
-            <Button className="w-full" type="submit">
+            <SubmitButton className="w-full" pendingLabel="Guardando...">
               Guardar settings
-            </Button>
+            </SubmitButton>
           </form>
         </Card>
       </div>

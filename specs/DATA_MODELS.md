@@ -23,6 +23,7 @@ Only the admin can create accounts or manually add user emails for MVP. Public s
 - id
 - name
 - description
+- included amenities / what is included
 - public location text
 - private/exact address
 - exact address visibility rule, initially shown only after booking approval
@@ -32,7 +33,7 @@ Only the admin can create accounts or manually add user emails for MVP. Public s
 - active pricing offer type, initially full-day
 - active pricing amount
 - active pricing currency: MXN, USD, or BTC
-- guide content
+- approval-gated guide content
 - WhatsApp contact label
 - WhatsApp phone number
 - WhatsApp contact link

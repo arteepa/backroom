@@ -79,6 +79,7 @@ export type Database = {
           created_at: string;
           description: string;
           id: string;
+          included_amenities: string;
           name: string;
           private_address: string;
           public_location: string;

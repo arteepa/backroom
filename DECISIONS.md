@@ -363,6 +363,16 @@ Implications: The MVP should include editable space settings for the $300 MXN fu
 
 Source/notes: User selected space/settings screen for pricing edits on 2026-05-24.
 
+## 2026-05-24 — Store included amenities on the space
+
+Decision: The public "Qué incluye" content belongs to the editable space model instead of the guide section model.
+
+Reason: Included amenities describe the space itself and should appear with public space details, while guide sections should focus on operational instructions.
+
+Implications: Space records include editable included-amenities text. The public page can show that content from the space record, and the guide can stay focused on approved-booking operational details unless a separate public guide summary is added later.
+
+Source/notes: User request on 2026-05-24 to move "Qué incluye" from the public guide to the space model.
+
 ## 2026-05-24 — Keep most guide content approval-gated
 
 Decision: The guide should show only a short public summary before approval. Most guide content should be visible only in approved booking contexts.
@@ -402,4 +412,14 @@ Reason: These mechanics may not be necessary for the first rental workflow.
 Implications: Member profiles, directories, tiers, recurring memberships, member-only bookings/events, announcements, credits, discounts, and onboarding should not be part of MVP unless the space actually needs them.
 
 Source/notes: Original knowledge doc section 10.
+
+## 2026-05-24 — Use flat list sections on mobile instead of cards
+
+Decision: On mobile, renter-facing summary content should use divider-separated list rows with a left media slot and right text block. Bordered cards remain the desktop pattern from the `lg` breakpoint upward.
+
+Reason: A flat list layout scans better on small screens and matches the intended public-space detail pattern without stacked card chrome.
+
+Implications: Shared components include `SectionList`, `SectionListItem`, `ListRow`, and `ContentSection`. The base `Card` component drops border, radius, and shadow below `lg`. Public pages such as the home screen should compose list rows on mobile and keep card grids on desktop where appropriate.
+
+Source/notes: User design direction on 2026-05-24.
 

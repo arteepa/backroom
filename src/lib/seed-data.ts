@@ -5,6 +5,8 @@ export const paraleloSpace: Space = {
   name: "Paralelo",
   description:
     "Local pequeño en Quinta Díaz / Zona Norte, convertido en tiny office y estudio de podcast. Funciona como oficina privada, coworking para 2 personas, espacio de juntas, lounge y espacio para crear contenido.",
+  includedAmenities:
+    "Uso privado del espacio durante el día reservado, Wi-Fi, A.C., abanico, baño, sofá, escritorios, sillas flexibles, stands de micrófono, monturas para cámara y paneles LED.",
   publicLocation: "Colonia Quinta Diaz",
   privateAddress: "Yaqui 607C, Col. Quinta Díaz, 85110, Ciudad Obregón, Son.",
   timezone: "America/Hermosillo",
@@ -23,34 +25,18 @@ export const paraleloSpace: Space = {
 
 export const starterGuideSections: GuideSection[] = [
   {
-    id: "welcome",
-    title: "Bienvenido a Paralelo",
-    content:
-      "Paralelo es un espacio pequeño en Quinta Díaz / Zona Norte para trabajar, grabar, reunirse o usar como tiny office por el día.",
-    order: 1,
-    visibility: "public_summary",
-  },
-  {
-    id: "included",
-    title: "Qué incluye",
-    content:
-      "Uso privado del espacio durante el día reservado, Wi-Fi, A.C., abanico, baño, sofá, escritorios, sillas flexibles, stands de micrófono, monturas para cámara y paneles LED.",
-    order: 2,
-    visibility: "public_summary",
-  },
-  {
     id: "arrival",
     title: "Antes de llegar",
     content:
       "Revisa que tu reserva esté aprobada. Para entrega de llaves o dudas especiales, contacta a Soporte Paralelo por WhatsApp.",
-    order: 3,
+    order: 1,
     visibility: "approved_booking_only",
   },
   {
     id: "wifi",
     title: "Wi-Fi",
     content: "Red: TiemposMejores. Contraseña: vendrantiemposmejores.",
-    order: 4,
+    order: 2,
     visibility: "approved_booking_only",
   },
   {
@@ -58,7 +44,7 @@ export const starterGuideSections: GuideSection[] = [
     title: "Al salir",
     content:
       "Apaga abanico y A.C., cierra cortina y candados, tira o llévate tu basura y asegúrate de que el espacio quede cerrado correctamente.",
-    order: 5,
+    order: 3,
     visibility: "approved_booking_only",
   },
 ];

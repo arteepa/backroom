@@ -264,6 +264,7 @@ export async function updateSpaceSettings(formData: FormData) {
       active_pricing_currency: readString(formData, "activePricingCurrency") as "MXN" | "USD" | "BTC",
       active_pricing_label: readString(formData, "activePricingLabel"),
       description: readString(formData, "description"),
+      included_amenities: readString(formData, "includedAmenities"),
       name: readString(formData, "name"),
       private_address: readString(formData, "privateAddress"),
       public_location: readString(formData, "publicLocation"),

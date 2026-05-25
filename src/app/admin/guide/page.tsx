@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { addGuideSection, updateGuideSection } from "@/app/actions";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormField, Input, Select, Textarea } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
@@ -84,9 +85,9 @@ export default async function AdminGuidePage({
                       </Select>
                     </FormField>
                   </div>
-                  <Button type="submit" variant="secondary">
+                  <SubmitButton pendingLabel="Guardando..." variant="secondary">
                     Guardar sección
-                  </Button>
+                  </SubmitButton>
                 </form>
               </Card>
             ))}
@@ -115,9 +116,9 @@ export default async function AdminGuidePage({
                   </Select>
                 </FormField>
               </div>
-              <Button className="w-full" type="submit">
+              <SubmitButton className="w-full" pendingLabel="Creando...">
                 Crear sección
-              </Button>
+              </SubmitButton>
             </form>
           </Card>
         </div>

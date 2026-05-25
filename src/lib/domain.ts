@@ -11,6 +11,7 @@ export type Space = {
   id: string;
   name: string;
   description: string;
+  includedAmenities: string;
   publicLocation: string;
   privateAddress: string;
   timezone: string;

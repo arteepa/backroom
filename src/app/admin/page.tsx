@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { acceptBookingRequest, rejectBookingRequest, signOut, updatePaymentStatus } from "@/app/actions";
 import { BookingStatusBadge, PaymentStatusBadge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DateDisplay, PriceDisplay, StatusSummary } from "@/components/ui/display";
@@ -58,9 +59,9 @@ export default async function AdminPage({
               Settings
             </ButtonLink>
             <form action={signOut}>
-              <Button type="submit" variant="ghost">
+              <SubmitButton pendingLabel="Saliendo..." variant="ghost">
                 Salir
-              </Button>
+              </SubmitButton>
             </form>
           </div>
         </div>
@@ -111,15 +112,15 @@ export default async function AdminPage({
                       </ButtonLink>
                       <form action={acceptBookingRequest}>
                         <input name="bookingId" type="hidden" value={booking.id} />
-                        <Button size="sm" type="submit" variant="secondary">
+                        <SubmitButton pendingLabel="Aceptando..." size="sm" variant="secondary">
                           Aceptar
-                        </Button>
+                        </SubmitButton>
                       </form>
                       <form action={rejectBookingRequest}>
                         <input name="bookingId" type="hidden" value={booking.id} />
-                        <Button size="sm" type="submit" variant="destructive">
+                        <SubmitButton pendingLabel="Rechazando..." size="sm" variant="destructive">
                           Rechazar
-                        </Button>
+                        </SubmitButton>
                       </form>
                     </div>
                   </article>
@@ -188,9 +189,9 @@ export default async function AdminPage({
                       <option value="unpaid">Unpaid</option>
                       <option value="paid">Paid</option>
                     </Select>
-                    <Button size="sm" type="submit" variant="secondary">
+                    <SubmitButton pendingLabel="Guardando..." size="sm" variant="secondary">
                       Guardar pago
-                    </Button>
+                    </SubmitButton>
                   </form>
                 </article>
               ))}

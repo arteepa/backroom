@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { createRenterProfile } from "@/app/actions";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FormField, Input } from "@/components/ui/form-field";
@@ -61,9 +62,9 @@ export default async function AdminUsersPage({
               <FormField label="WhatsApp / contacto">
                 <Input name="whatsappContact" placeholder="+52..." />
               </FormField>
-              <Button className="w-full" type="submit">
+              <SubmitButton className="w-full" pendingLabel="Creando...">
                 Crear usuario
-              </Button>
+              </SubmitButton>
             </form>
           </Card>
         </section>

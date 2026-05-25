@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createBookingRequest } from "@/app/actions";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DateDisplay, PriceDisplay } from "@/components/ui/display";
 import { FormField, Input, Textarea } from "@/components/ui/form-field";
@@ -72,9 +72,9 @@ export default async function RequestPage({
               La fecha no queda bloqueada para todos hasta que el admin acepte la solicitud. Puedes revisar el estado desde tu página de reserva.
             </Alert>
 
-            <Button className="w-full" type="submit">
+            <SubmitButton className="w-full" pendingLabel="Creando...">
               Crear solicitud
-            </Button>
+            </SubmitButton>
           </form>
         </Card>
       </div>

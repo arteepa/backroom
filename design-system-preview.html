@@ -24,6 +24,9 @@
         --primary: #2f5d50;
         --primary-hover: #25493f;
         --primary-subtle: #e6f0ea;
+        --on-primary: #ffffff;
+        --on-destructive: #ffffff;
+        --on-whatsapp: #ffffff;
         --accent: #c67a3a;
         --focus: #1d6f61;
         --danger: #b42318;
@@ -224,6 +227,70 @@
         padding: 16px;
       }
 
+      .section-list {
+        border-top: 1px solid var(--border);
+      }
+
+      .section-list-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-list-item:last-child {
+        border-bottom: 0;
+      }
+
+      .list-row-media {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        color: var(--text);
+      }
+
+      .list-row-body {
+        min-width: 0;
+      }
+
+      .list-row-title {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .list-row-description {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      @media (min-width: 1024px) {
+        .section-list {
+          border-top: 0;
+        }
+
+        .section-list.grid-desktop {
+          display: grid;
+          gap: 16px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .section-list.grid-desktop .section-list-item {
+          padding: 20px;
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          background: var(--surface);
+          box-shadow: var(--shadow-soft);
+        }
+      }
+
       .token {
         min-height: 132px;
         overflow: hidden;
@@ -332,7 +399,7 @@
 
       .btn.primary {
         background: var(--primary);
-        color: white;
+        color: var(--on-primary);
       }
 
       .btn.secondary {
@@ -348,12 +415,12 @@
 
       .btn.destructive {
         background: var(--danger);
-        color: white;
+        color: var(--on-destructive);
       }
 
       .btn.whatsapp {
         background: #1f9d58;
-        color: white;
+        color: var(--on-whatsapp);
       }
 
       .btn.small {
@@ -919,8 +986,34 @@
           </article>
 
           <article class="card">
-            <h3>Cards</h3>
-            <div class="grid">
+            <h3>Cards and mobile list rows</h3>
+            <p class="note">On mobile, summary content uses flat divider lists. Cards return from the desktop breakpoint.</p>
+            <div class="section-list">
+              <div class="section-list-item">
+                <div class="list-row-media" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" stroke="currentColor" stroke-width="1.75"></path>
+                    <circle cx="12" cy="11" r="2.25" stroke="currentColor" stroke-width="1.75"></circle>
+                  </svg>
+                </div>
+                <div class="list-row-body">
+                  <p class="list-row-title">Colonia Quinta Diaz, Hermosillo</p>
+                  <p class="list-row-description">Exact address is shared after approval.</p>
+                </div>
+              </div>
+              <div class="section-list-item">
+                <div class="list-row-media" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 3.5v2M17 3.5v2M4.5 9h15M6 5.5h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.75"></path>
+                  </svg>
+                </div>
+                <div class="list-row-body">
+                  <p class="list-row-title">Full-day booking</p>
+                  <p class="list-row-description">The first version does not use hourly slots.</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid" style="margin-top: 16px">
               <div class="card compact muted">
                 <span class="badge pending">Pending approval</span>
                 <h3 style="margin-top: 12px">Friday, May 29</h3>

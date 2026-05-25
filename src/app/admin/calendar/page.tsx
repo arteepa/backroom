@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { createManualBooking } from "@/app/actions";
 import { BookingStatusBadge, PaymentStatusBadge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DateDisplay } from "@/components/ui/display";
 import { FormField, Input, Select, Textarea, Checkbox } from "@/components/ui/form-field";
@@ -73,9 +74,9 @@ export default async function AdminCalendarPage({
               <FormField label="Notas internas">
                 <Textarea name="internalNotes" />
               </FormField>
-              <Button className="w-full" type="submit">
+              <SubmitButton className="w-full" pendingLabel="Guardando...">
                 Guardar fecha
-              </Button>
+              </SubmitButton>
             </form>
           </Card>
         </section>
