@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>backroom design system preview</title>
+    <style>
+      /*
+        backroom design system preview
+
+        This is a static review artifact, not a permanent implementation contract.
+        The tokens below are intentionally centralized so the direction can change
+        after the real app exists without rewriting every example on this page.
+      */
+      :root {
+        --background: #f7f2ea;
+        --surface: #fffdf8;
+        --surface-muted: #f0e7da;
+        --border: #ddd2c2;
+        --border-strong: #c7b9a7;
+        --text: #241f1a;
+        --text-muted: #6e6256;
+        --text-subtle: #958777;
+        --primary: #2f5d50;
+        --primary-hover: #25493f;
+        --primary-subtle: #e6f0ea;
+        --accent: #c67a3a;
+        --focus: #1d6f61;
+        --danger: #b42318;
+        --danger-subtle: #fdecec;
+        --success: #2f7d57;
+        --success-subtle: #e8f5ee;
+        --warning: #b7791f;
+        --warning-subtle: #fff3d6;
+        --info: #2563eb;
+        --info-subtle: #eaf1ff;
+        --shadow: 0 18px 45px rgba(36, 31, 26, 0.07);
+        --shadow-soft: 0 8px 24px rgba(36, 31, 26, 0.05);
+        --radius: 18px;
+        --radius-small: 12px;
+        --radius-pill: 999px;
+        --content: 1120px;
+        --reading: 720px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top left, rgba(198, 122, 58, 0.12), transparent 34rem),
+          linear-gradient(180deg, var(--background), #f8f5ef 55%, var(--background));
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      a {
+        color: var(--primary);
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .page {
+        max-width: var(--content);
+        margin: 0 auto;
+        padding: 32px 20px 72px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 1.4fr 0.8fr;
+        align-items: end;
+        padding: 32px;
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) + 10px);
+        background: rgba(255, 253, 248, 0.78);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 820px;
+        margin-bottom: 16px;
+        font-size: clamp(36px, 7vw, 68px);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
+
+      h3 {
+        margin-bottom: 8px;
+        font-size: 20px;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+
+      .lede {
+        max-width: var(--reading);
+        color: var(--text-muted);
+        font-size: 20px;
+        line-height: 1.5;
+      }
+
+      .note {
+        color: var(--text-muted);
+      }
+
+      .meta-card {
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .meta-card p {
+        margin-bottom: 0;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 0;
+      }
+
+      .nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-pill);
+        background: rgba(255, 253, 248, 0.75);
+        color: var(--text-muted);
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .section {
+        margin-top: 64px;
+      }
+
+      .section-header {
+        display: flex;
+        gap: 18px;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 22px;
+      }
+
+      .section-header p {
+        max-width: 620px;
+        margin-bottom: 0;
+        color: var(--text-muted);
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .card.muted {
+        background: var(--surface-muted);
+        box-shadow: none;
+      }
+
+      .card.compact {
+        padding: 16px;
+      }
+
+      .token {
+        min-height: 132px;
+        overflow: hidden;
+        padding: 0;
+      }
+
+      .token-swatch {
+        height: 68px;
+        border-bottom: 1px solid rgba(36, 31, 26, 0.12);
+      }
+
+      .token-body {
+        padding: 12px 14px 14px;
+      }
+
+      .token-name {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .token-value {
+        color: var(--text-muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+
+      .type-sample {
+        padding: 22px;
+      }
+
+      .type-label {
+        margin-bottom: 10px;
+        color: var(--text-subtle);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .type-page {
+        font-size: 36px;
+        font-weight: 750;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+
+      .type-section {
+        font-size: 28px;
+        font-weight: 730;
+        line-height: 1.2;
+        letter-spacing: -0.035em;
+      }
+
+      .type-card {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .type-body {
+        color: var(--text-muted);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .spacing-row {
+        display: grid;
+        grid-template-columns: 72px 1fr 64px;
+        gap: 14px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .spacing-row:last-child {
+        border-bottom: 0;
+      }
+
+      .spacing-bar {
+        height: 18px;
+        border-radius: var(--radius-pill);
+        background: var(--primary);
+      }
+
+      .button-row,
+      .badge-row,
+      .field-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-small);
+        cursor: default;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .btn.primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn.secondary {
+        border-color: var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .btn.ghost {
+        background: transparent;
+        color: var(--text-muted);
+      }
+
+      .btn.destructive {
+        background: var(--danger);
+        color: white;
+      }
+
+      .btn.whatsapp {
+        background: #1f9d58;
+        color: white;
+      }
+
+      .btn.small {
+        min-height: 36px;
+        padding: 7px 12px;
+        font-size: 14px;
+      }
+
+      .btn.large {
+        min-height: 48px;
+        padding: 12px 18px;
+        font-size: 17px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .field label {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .field .help {
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .control {
+        min-height: 44px;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-small);
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      textarea.control {
+        min-height: 112px;
+        resize: vertical;
+      }
+
+      .control.error {
+        border-color: var(--danger);
+        background: var(--danger-subtle);
+      }
+
+      .error-text {
+        color: var(--danger);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 5px 10px;
+        border-radius: var(--radius-pill);
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .badge.available,
+      .badge.paid {
+        background: var(--success-subtle);
+        color: var(--success);
+      }
+
+      .badge.pending,
+      .badge.unpaid {
+        background: var(--warning-subtle);
+        color: var(--warning);
+      }
+
+      .badge.booked {
+        background: var(--primary-subtle);
+        color: var(--primary);
+      }
+
+      .badge.not-approved {
+        background: var(--danger-subtle);
+        color: var(--danger);
+      }
+
+      .badge.neutral {
+        background: var(--surface-muted);
+        color: var(--text-muted);
+      }
+
+      .alert {
+        display: grid;
+        gap: 6px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .alert strong {
+        display: block;
+      }
+
+      .alert p {
+        margin-bottom: 0;
+        color: var(--text-muted);
+      }
+
+      .alert.success {
+        border-color: rgba(47, 125, 87, 0.28);
+        background: var(--success-subtle);
+      }
+
+      .alert.warning {
+        border-color: rgba(183, 121, 31, 0.28);
+        background: var(--warning-subtle);
+      }
+
+      .alert.danger {
+        border-color: rgba(180, 35, 24, 0.24);
+        background: var(--danger-subtle);
+      }
+
+      .empty-state {
+        display: grid;
+        gap: 10px;
+        justify-items: start;
+        min-height: 220px;
+        padding: 28px;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius);
+        background: rgba(255, 253, 248, 0.65);
+      }
+
+      .mini-stat {
+        display: grid;
+        gap: 4px;
+      }
+
+      .mini-stat span {
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .mini-stat strong {
+        font-size: 30px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .mock-shell {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) + 8px);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .mock-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(240, 231, 218, 0.58);
+      }
+
+      .mock-brand {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .mock-body {
+        padding: 22px;
+      }
+
+      .space-preview {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 18px;
+      }
+
+      .price {
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .day,
+      .weekday {
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .weekday {
+        min-height: auto;
+        color: var(--text-subtle);
+      }
+
+      .day {
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .day.available {
+        border-color: rgba(47, 125, 87, 0.28);
+        background: var(--success-subtle);
+        color: var(--success);
+      }
+
+      .day.pending {
+        border-color: rgba(183, 121, 31, 0.28);
+        background: var(--warning-subtle);
+        color: var(--warning);
+      }
+
+      .day.booked {
+        border-color: rgba(47, 93, 80, 0.28);
+        background: var(--primary-subtle);
+        color: var(--primary);
+      }
+
+      .day.unavailable {
+        background: var(--surface-muted);
+        color: var(--text-subtle);
+      }
+
+      .record {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .record:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .record p {
+        margin-bottom: 0;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .screen-note {
+        margin-top: 14px;
+        color: var(--text-subtle);
+        font-size: 13px;
+      }
+
+      .review-strip {
+        display: grid;
+        gap: 10px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .review-strip ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--text-muted);
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .grid.two,
+        .grid.three,
+        .grid.four,
+        .space-preview {
+          grid-template-columns: 1fr;
+        }
+
+        .section-header {
+          display: block;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .page {
+          padding: 18px 14px 48px;
+        }
+
+        .hero,
+        .mock-body {
+          padding: 18px;
+        }
+
+        .calendar {
+          gap: 4px;
+        }
+
+        .day {
+          min-height: 38px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">backroom design direction</p>
+          <h1>A calm UI kit for small-space operations.</h1>
+          <p class="lede">
+            This page turns the design-system notes into a visual review artifact.
+            It is meant to guide consistency and prevent sloppy one-off UI, not to
+            lock the product into a final brand style.
+          </p>
+          <nav class="nav" aria-label="Page sections">
+            <a href="#principles">Principles</a>
+            <a href="#colors">Colors</a>
+            <a href="#typography">Typography</a>
+            <a href="#components">Components</a>
+            <a href="#states">States</a>
+            <a href="#screens">Screen feel</a>
+          </nav>
+        </div>
+        <aside class="meta-card">
+          <h3>Review posture</h3>
+          <p>
+            Treat this as direction, not a marriage. Once the real app exists,
+            update the tokens, component rules, and examples based on what is
+            clearer, more usable, and easier to maintain.
+          </p>
+        </aside>
+      </section>
+
+      <section id="principles" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">01</p>
+            <h2>Principles</h2>
+          </div>
+          <p>
+            The system should serve renters and small operators before it serves
+            visual novelty. It should be easy to revise when implementation teaches
+            us more.
+          </p>
+        </div>
+        <div class="grid three">
+          <article class="card">
+            <h3>Plain before polished</h3>
+            <p class="note">Make the next step obvious before adding decoration.</p>
+          </article>
+          <article class="card">
+            <h3>Warm and local</h3>
+            <p class="note">Practical, human, and grounded instead of enterprise venue software.</p>
+          </article>
+          <article class="card">
+            <h3>Reusable first</h3>
+            <p class="note">Shared tokens and components before building one-off screens.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="colors" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">02</p>
+            <h2>Color tokens</h2>
+          </div>
+          <p>
+            Warm neutrals carry most of the interface. Green is the action color.
+            Amber, red, and blue are supporting state colors, not the personality
+            of the product.
+          </p>
+        </div>
+        <div class="grid four">
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--background)"></div>
+            <div class="token-body"><span class="token-name">background</span><span class="token-value">#F7F2EA</span></div>
+          </article>
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--surface)"></div>
+            <div class="token-body"><span class="token-name">surface</span><span class="token-value">#FFFDF8</span></div>
+          </article>
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--surface-muted)"></div>
+            <div class="token-body"><span class="token-name">surface-muted</span><span class="token-value">#F0E7DA</span></div>
+          </article>
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--primary)"></div>
+            <div class="token-body"><span class="token-name">primary</span><span class="token-value">#2F5D50</span></div>
+          </article>
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--accent)"></div>
+            <div class="token-body"><span class="token-name">accent</span><span class="token-value">#C67A3A</span></div>
+          </article>
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--success)"></div>
+            <div class="token-body"><span class="token-name">success</span><span class="token-value">#2F7D57</span></div>
+          </article>
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--warning)"></div>
+            <div class="token-body"><span class="token-name">warning</span><span class="token-value">#B7791F</span></div>
+          </article>
+          <article class="card token">
+            <div class="token-swatch" style="background: var(--danger)"></div>
+            <div class="token-body"><span class="token-name">danger</span><span class="token-value">#B42318</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="typography" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">03</p>
+            <h2>Typography</h2>
+          </div>
+          <p>
+            System fonts keep the first app lightweight. The scale should feel
+            readable and direct, especially for dates, prices, instructions, and
+            status messages.
+          </p>
+        </div>
+        <div class="grid two">
+          <article class="card type-sample">
+            <p class="type-label">Page title - 36/40, 700</p>
+            <div class="type-page">Book the space without messaging first.</div>
+          </article>
+          <article class="card type-sample">
+            <p class="type-label">Section title - 28/34, 700</p>
+            <div class="type-section">Upcoming requests</div>
+          </article>
+          <article class="card type-sample">
+            <p class="type-label">Card title - 20/28, 700</p>
+            <div class="type-card">Your request is pending approval</div>
+          </article>
+          <article class="card type-sample">
+            <p class="type-label">Body - 16/24, 400</p>
+            <div class="type-body">
+              We will review your request and contact you through WhatsApp if
+              anything needs to be clarified.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="spacing" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">04</p>
+            <h2>Spacing and layout</h2>
+          </div>
+          <p>
+            Use a boring 4px scale. The point is not novelty, it is keeping
+            public screens breathable and admin screens scannable.
+          </p>
+        </div>
+        <article class="card">
+          <div class="spacing-row">
+            <strong>4</strong>
+            <div class="spacing-bar" style="width: 4px"></div>
+            <span>4px</span>
+          </div>
+          <div class="spacing-row">
+            <strong>8</strong>
+            <div class="spacing-bar" style="width: 8px"></div>
+            <span>8px</span>
+          </div>
+          <div class="spacing-row">
+            <strong>16</strong>
+            <div class="spacing-bar" style="width: 16px"></div>
+            <span>16px</span>
+          </div>
+          <div class="spacing-row">
+            <strong>24</strong>
+            <div class="spacing-bar" style="width: 24px"></div>
+            <span>24px</span>
+          </div>
+          <div class="spacing-row">
+            <strong>32</strong>
+            <div class="spacing-bar" style="width: 32px"></div>
+            <span>32px</span>
+          </div>
+          <div class="spacing-row">
+            <strong>48</strong>
+            <div class="spacing-bar" style="width: 48px"></div>
+            <span>48px</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="components" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">05</p>
+            <h2>Components</h2>
+          </div>
+          <p>
+            These examples should eventually map to shared app components. The
+            exact CSS, library, and final proportions can change.
+          </p>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h3>Buttons</h3>
+            <p class="note">One primary action per section when possible.</p>
+            <div class="button-row">
+              <span class="btn primary">Request booking</span>
+              <span class="btn secondary">View guide</span>
+              <span class="btn ghost">Cancel</span>
+              <span class="btn destructive">Reject request</span>
+              <span class="btn whatsapp">Contact host</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Status badges</h3>
+            <p class="note">Use text labels. Color is supporting information.</p>
+            <div class="badge-row">
+              <span class="badge available">Available</span>
+              <span class="badge pending">Pending approval</span>
+              <span class="badge booked">Booked</span>
+              <span class="badge not-approved">Not approved</span>
+              <span class="badge neutral">Canceled</span>
+              <span class="badge unpaid">Unpaid</span>
+              <span class="badge paid">Paid</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Inputs</h3>
+            <p class="note">Keep booking forms minimal and explain what is prefilled.</p>
+            <div class="grid">
+              <div class="field">
+                <label for="demo-email">Email</label>
+                <input id="demo-email" class="control" value="renter@example.com" />
+                <span class="help">Used for magic-link access.</span>
+              </div>
+              <div class="field">
+                <label for="demo-currency">Currency</label>
+                <select id="demo-currency" class="control">
+                  <option>MXN</option>
+                  <option>USD</option>
+                  <option>BTC</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="demo-note">Optional note</label>
+                <textarea id="demo-note" class="control">I plan to use the space to record a podcast episode.</textarea>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Cards</h3>
+            <div class="grid">
+              <div class="card compact muted">
+                <span class="badge pending">Pending approval</span>
+                <h3 style="margin-top: 12px">Friday, May 29</h3>
+                <p class="note">Full-day pass, $300 MXN. Payment status stays separate.</p>
+              </div>
+              <div class="card compact">
+                <h3>Need help?</h3>
+                <p class="note">Questions, problems, and day-of-use issues go through WhatsApp for MVP.</p>
+                <span class="btn whatsapp small">Open WhatsApp</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="states" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">06</p>
+            <h2>Empty, success, and error states</h2>
+          </div>
+          <p>
+            States should reduce uncertainty. Confirm what happened, say what is
+            next, and avoid making normal empty states feel broken.
+          </p>
+        </div>
+        <div class="grid three">
+          <article class="empty-state">
+            <span class="badge neutral">Empty</span>
+            <h3>No pending requests right now</h3>
+            <p class="note">New booking requests will appear here.</p>
+          </article>
+          <article class="alert success">
+            <strong>Booking request created</strong>
+            <p>Your request is Pending approval. You can check the status page anytime.</p>
+            <span class="btn secondary small">View status</span>
+          </article>
+          <article class="alert danger">
+            <strong>This date is no longer available</strong>
+            <p>Choose another date or contact the host through WhatsApp.</p>
+            <span class="btn secondary small">Choose another date</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="screens" class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">07</p>
+            <h2>Screen feel</h2>
+          </div>
+          <p>
+            Public screens should feel spacious and reassuring. Admin screens can
+            be denser, but they should use the same tokens and status language.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="mock-shell">
+            <div class="mock-topbar">
+              <span class="mock-brand">backroom</span>
+              <span class="badge available">Available</span>
+            </div>
+            <div class="mock-body">
+              <div class="space-preview">
+                <div>
+                  <p class="eyebrow">Paralelo - Colonia Quinta Diaz</p>
+                  <h2>Request the tiny office / podcast studio.</h2>
+                  <p class="note">
+                    A small private space for working, recording, meeting, or
+                    creating content. Exact address is shared after approval.
+                  </p>
+                  <div class="button-row">
+                    <span class="btn primary large">Request booking</span>
+                    <span class="btn secondary large">Read guide</span>
+                  </div>
+                </div>
+                <aside class="card muted">
+                  <p class="eyebrow">Current offer</p>
+                  <div class="price">$300 MXN</div>
+                  <p class="note">Full-day pass. Payment is tracked manually.</p>
+                  <div class="calendar" aria-label="Static calendar preview">
+                    <span class="weekday">M</span>
+                    <span class="weekday">T</span>
+                    <span class="weekday">W</span>
+                    <span class="weekday">T</span>
+                    <span class="weekday">F</span>
+                    <span class="weekday">S</span>
+                    <span class="weekday">S</span>
+                    <span class="day available">24</span>
+                    <span class="day available">25</span>
+                    <span class="day pending">26</span>
+                    <span class="day unavailable">27</span>
+                    <span class="day booked">28</span>
+                    <span class="day available">29</span>
+                    <span class="day available">30</span>
+                  </div>
+                </aside>
+              </div>
+              <p class="screen-note">
+                Public preview: gentle hierarchy, visible price, clear action,
+                status labels, and no private address before approval.
+              </p>
+            </div>
+          </article>
+
+          <article class="mock-shell">
+            <div class="mock-topbar">
+              <span class="mock-brand">Admin dashboard</span>
+              <span class="btn primary small">Add internal booking</span>
+            </div>
+            <div class="mock-body">
+              <div class="grid three">
+                <div class="card compact">
+                  <div class="mini-stat">
+                    <span>Pending requests</span>
+                    <strong>3</strong>
+                  </div>
+                </div>
+                <div class="card compact">
+                  <div class="mini-stat">
+                    <span>Booked this month</span>
+                    <strong>8</strong>
+                  </div>
+                </div>
+                <div class="card compact">
+                  <div class="mini-stat">
+                    <span>Unpaid bookings</span>
+                    <strong>2</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid two" style="margin-top: 18px">
+                <section class="card">
+                  <h3>Pending requests</h3>
+                  <div class="record">
+                    <div>
+                      <strong>Ana Lopez</strong>
+                      <p>May 29 - Full-day pass - $300 MXN</p>
+                    </div>
+                    <span class="badge pending">Pending request</span>
+                  </div>
+                  <div class="record">
+                    <div>
+                      <strong>Carlos Rivera</strong>
+                      <p>May 29 - Same date conflict</p>
+                    </div>
+                    <span class="badge pending">Pending request</span>
+                  </div>
+                </section>
+                <section class="card">
+                  <h3>Booking detail</h3>
+                  <div class="badge-row">
+                    <span class="badge booked">Booked</span>
+                    <span class="badge unpaid">Unpaid</span>
+                  </div>
+                  <p class="note" style="margin-top: 12px">
+                    Booking status, availability status, and payment status stay
+                    visually separate.
+                  </p>
+                  <div class="button-row">
+                    <span class="btn primary small">Copy WhatsApp message</span>
+                    <span class="btn secondary small">Mark as paid</span>
+                  </div>
+                </section>
+              </div>
+              <p class="screen-note">
+                Admin preview: denser scanning, same colors, same cards, and
+                explicit status labels.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="review-strip">
+          <h2>How to review this</h2>
+          <ul>
+            <li>Change colors, spacing, or component shapes freely if they feel wrong.</li>
+            <li>Keep the intent: consistency, clear states, reusable components, and low-friction guidance.</li>
+            <li>After the app is built, update this preview to match the actual implementation instead of preserving outdated mockups.</li>
+            <li>Do not treat this file as a final brand system. It is a guardrail against visual slop.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

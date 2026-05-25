@@ -1,0 +1,27 @@
+---
+description: Project context and AI behavior
+alwaysApply: true
+---
+
+# Project Context And AI Behavior
+
+This project is backroom.
+
+Before major changes, read:
+
+- `00_START_HERE.md`
+- `PROJECT_BRIEF.md`
+- `PRODUCT_CONTEXT.md`
+- `DECISIONS.md`
+- `TODO.md`
+
+Treat Markdown files as project memory and source-of-truth context.
+
+Do not invent product context, technical details, prices, timelines, or decisions. If something is unclear, preserve the uncertainty and mark it as needing clarification.
+
+Prefer small, shippable changes. Explain plans before large edits.
+
+Update `DECISIONS.md` when project, product, or technical decisions are made.
+
+Update `TODO.md` when task status changes or new actionable work is discovered.
+

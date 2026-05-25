@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f2ea;
+  --surface: #fffdf8;
+  --surface-muted: #f0e7da;
+  --border: #ddd2c2;
+  --border-strong: #c7b9a7;
+  --text: #241f1a;
+  --text-muted: #6e6256;
+  --text-subtle: #958777;
+  --primary: #2f5d50;
+  --primary-hover: #25493f;
+  --primary-subtle: #e6f0ea;
+  --accent: #c67a3a;
+  --focus: #1d6f61;
+  --danger: #b42318;
+  --danger-subtle: #fdecec;
+  --success: #2f7d57;
+  --success-subtle: #e8f5ee;
+  --warning: #b7791f;
+  --warning-subtle: #fff3d6;
+  --info: #2563eb;
+  --info-subtle: #eaf1ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(198, 122, 58, 0.12), transparent 32rem),
+    var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--primary-subtle);
+  color: var(--text);
+}
