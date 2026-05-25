@@ -7,6 +7,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/client";
 import { getActiveSpace, getSessionContext, type Profile } from "@/lib/data";
 import { toDbPaymentStatus } from "@/lib/status";
+import { getTodayDateInput, isDateInputValue } from "@/lib/utils";
 
 function readString(formData: FormData, key: string) {
   const value = formData.get(key);
@@ -33,6 +34,10 @@ async function requireAdmin() {
   }
 
   return context as typeof context & { profile: Profile & { role: "admin" } };
+}
+
+function redirectToRequestError(message: string): never {
+  redirect(`/request?error=${encodeURIComponent(message)}`);
 }
 
 export async function requestMagicLink(formData: FormData) {
@@ -76,6 +81,28 @@ export async function createBookingRequest(formData: FormData) {
   const space = await getActiveSpace();
   const bookingDate = readString(formData, "bookingDate");
   const note = readString(formData, "note");
+  const today = getTodayDateInput(space.timezone);
+
+  if (!isDateInputValue(bookingDate)) {
+    redirectToRequestError("Elige una fecha válida.");
+  }
+
+  if (bookingDate < today) {
+    redirectToRequestError("Elige una fecha de hoy o futura.");
+  }
+
+  const { data: isAvailable, error: availabilityError } = await supabase.rpc("is_booking_date_available", {
+    target_booking_date: bookingDate,
+    target_space_id: space.id,
+  });
+
+  if (availabilityError) {
+    redirectToRequestError(availabilityError.message);
+  }
+
+  if (!isAvailable) {
+    redirectToRequestError("Ese día ya no está disponible. Elige otra fecha.");
+  }
 
   const { data, error } = await supabase
     .from("bookings")

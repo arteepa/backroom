@@ -3,10 +3,11 @@ import { createBookingRequest } from "@/app/actions";
 import { Alert } from "@/components/ui/alert";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { DateDisplay, PriceDisplay } from "@/components/ui/display";
+import { PriceDisplay } from "@/components/ui/display";
 import { FormField, Input, Textarea } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
 import { getActiveSpace, getSessionContext } from "@/lib/data";
+import { getTodayDateInput } from "@/lib/utils";
 
 export default async function RequestPage({
   searchParams,
@@ -19,7 +20,7 @@ export default async function RequestPage({
     redirect("/login?next=/request");
   }
 
-  const defaultDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const defaultDate = getTodayDateInput(space.timezone);
 
   return (
     <SiteShell>
@@ -56,7 +57,10 @@ export default async function RequestPage({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField helper="La primera versión usa reservas de día completo." label="Fecha">
+              <FormField
+                helper="Puedes pedir hoy si el día sigue disponible. La primera versión usa reservas de día completo."
+                label="Fecha"
+              >
                 <Input defaultValue={defaultDate} min={defaultDate} name="bookingDate" required type="date" />
               </FormField>
               <div className="rounded-xl border border-border bg-surface-muted p-4">

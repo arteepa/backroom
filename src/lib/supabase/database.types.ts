@@ -105,6 +105,13 @@ export type Database = {
         };
         Returns: undefined;
       };
+      is_booking_date_available: {
+        Args: {
+          target_booking_date: string;
+          target_space_id: string;
+        };
+        Returns: boolean;
+      };
     };
     Enums: {
       booking_source: "renter_request" | "internal_manual";

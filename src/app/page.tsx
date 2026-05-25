@@ -10,6 +10,7 @@ import { SpacePhotoGallery } from "@/components/space-photo-gallery";
 import { SiteShell } from "@/components/site-shell";
 import { getActiveSpace, getGuideSections, getSessionContext } from "@/lib/data";
 import { paraleloPhotos } from "@/lib/space-photos";
+import { getTodayDateInput } from "@/lib/utils";
 
 const approximateLocationMap =
   "https://www.openstreetmap.org/export/embed.html?bbox=-109.9630%2C27.4913%2C-109.9270%2C27.5153&layer=mapnik";
@@ -17,6 +18,7 @@ const approximateLocationMap =
 export default async function Home() {
   const [space, { profile }] = await Promise.all([getActiveSpace(), getSessionContext()]);
   const publicGuide = await getGuideSections(space.id);
+  const requestDate = getTodayDateInput(space.timezone);
 
   return (
     <SiteShell>
@@ -63,7 +65,7 @@ export default async function Home() {
               className="hidden lg:block"
               pricing={space.pricing}
               profile={profile}
-              requestDate="2026-06-03"
+              requestDate={requestDate}
             />
 
             {publicGuide.length > 0 ? (
@@ -128,7 +130,7 @@ export default async function Home() {
           className="lg:hidden"
           pricing={space.pricing}
           profile={profile}
-          requestDate="2026-06-03"
+          requestDate={requestDate}
         />
       </div>
     </SiteShell>

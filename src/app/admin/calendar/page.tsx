@@ -7,14 +7,20 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { DateDisplay } from "@/components/ui/display";
 import { FormField, Input, Select, Textarea, Checkbox } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
-import { getBookings, getSessionContext } from "@/lib/data";
+import { getActiveSpace, getBookings, getSessionContext } from "@/lib/data";
+import { getTodayDateInput } from "@/lib/utils";
 
 export default async function AdminCalendarPage({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const [{ profile }, bookings, params] = await Promise.all([getSessionContext(), getBookings(), searchParams]);
+  const [{ profile }, bookings, space, params] = await Promise.all([
+    getSessionContext(),
+    getBookings(),
+    getActiveSpace(),
+    searchParams,
+  ]);
 
   if (!profile) {
     redirect("/login?next=/admin/calendar");
@@ -24,7 +30,7 @@ export default async function AdminCalendarPage({
     redirect("/");
   }
 
-  const defaultDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const defaultDate = getTodayDateInput(space.timezone);
 
   return (
     <SiteShell>
