@@ -17,9 +17,9 @@ export default async function LoginPage({
       <div className="mx-auto max-w-md space-y-5">
         <div>
           <p className="text-sm font-semibold text-accent">Acceso</p>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-text">Entra con magic link</h1>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-text">Entra a tu cuenta para reservar.</h1>
           <p className="mt-3 text-text-muted">
-            Usa el correo que el admin dio de alta. No hay registro público en el MVP.
+            Usa el correo que el admin dio de alta.
           </p>
         </div>
 
@@ -35,21 +35,16 @@ export default async function LoginPage({
           </Alert>
         ) : null}
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Solicitar link</CardTitle>
-            <CardDescription>El link expira automáticamente por seguridad.</CardDescription>
-          </CardHeader>
           <form action={requestMagicLink} className="space-y-4">
             <input name="next" type="hidden" value={params.next ?? "/"} />
-            <FormField label="Correo">
+
               <Input autoComplete="email" name="email" placeholder="tu@correo.com" required type="email" />
-            </FormField>
+
             <SubmitButton className="w-full" pendingLabel="Enviando...">
-              Enviar magic link
+              Enviar link de acceso
             </SubmitButton>
           </form>
-        </Card>
+
       </div>
     </SiteShell>
   );

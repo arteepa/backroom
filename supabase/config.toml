@@ -151,13 +151,14 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "https://backroom-ecru.vercel.app"
+site_url = "https://backroom-os.vercel.app"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
 additional_redirect_urls = [
   "http://127.0.0.1:3000/auth/callback",
   "http://localhost:3000/auth/callback",
-  "https://backroom-ecru.vercel.app/auth/callback",
-  "https://backroom-kyo718ax9-pablos-projects-2d3679c9.vercel.app/auth/callback",
+  "https://backroom-os.vercel.app/auth/callback",
+  "https://backroom-peach.vercel.app/auth/callback",
+  "https://backroomos-pablos-projects-7289d8da.vercel.app/auth/callback",
 ]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
