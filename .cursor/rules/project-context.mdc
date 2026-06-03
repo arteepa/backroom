@@ -25,3 +25,5 @@ Update `DECISIONS.md` when project, product, or technical decisions are made.
 
 Update `TODO.md` when task status changes or new actionable work is discovered.
 
+Production deploys use `https://backroom-os.vercel.app` only. Do not reference other Vercel deployment URLs unless the user explicitly changes this.
+

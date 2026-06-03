@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
 import { createBookingRequest } from "@/app/actions";
+import { DateSelector, getDateSelectorWeek } from "@/components/date-selector";
 import { Alert } from "@/components/ui/alert";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { PriceDisplay } from "@/components/ui/display";
-import { FormField, Input, Textarea } from "@/components/ui/form-field";
+import { Card } from "@/components/ui/card";
+import { FormField, Textarea } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
-import { getActiveSpace, getSessionContext } from "@/lib/data";
-import { getTodayDateInput } from "@/lib/utils";
+import { getActiveSpace, getBookingDateAvailability, getSessionContext } from "@/lib/data";
+import { formatMoney, getTodayDateInput } from "@/lib/utils";
 
 export default async function RequestPage({
   searchParams,
@@ -21,16 +21,22 @@ export default async function RequestPage({
   }
 
   const defaultDate = getTodayDateInput(space.timezone);
+  const weekDates = getDateSelectorWeek(defaultDate);
+  const dateAvailability = await getBookingDateAvailability(space.id, weekDates);
+  const price = formatMoney(space.pricing.amount, space.pricing.currency);
 
   return (
     <SiteShell>
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="mx-auto max-w-3xl">
         <div>
-          <p className="text-sm font-semibold text-accent">Solicitud de reserva</p>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-text">Pedir {space.name}</h1>
-          <p className="mt-3 text-text-muted">
-            Tu solicitud queda como Pending approval. El admin confirma o rechaza antes de que la fecha quede reservada.
-          </p>
+          <p className="text-sm font-semibold text-accent">Reservar Espacio</p>
+          <div className="mt-2 flex items-end justify-between gap-3">
+            <h1 className="min-w-0 text-4xl font-bold tracking-tight text-text">{space.name}</h1>
+            <p className="shrink-0 text-right">
+              <span className="block text-xs font-semibold text-text-muted">{space.pricing.label}</span>
+              <span className="block text-3xl font-bold tabular-nums text-text">{price}</span>
+            </p>
+          </div>
         </div>
 
         {params.error ? (
@@ -40,45 +46,25 @@ export default async function RequestPage({
         ) : null}
 
         <Card>
-          <CardHeader>
-            <CardTitle>Datos de la solicitud</CardTitle>
-            <CardDescription>Usamos tu perfil guardado para reducir preguntas repetidas.</CardDescription>
-          </CardHeader>
-          <form action={createBookingRequest} className="space-y-5">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-surface-muted p-4">
-                <p className="text-sm font-semibold text-text-muted">Nombre</p>
-                <p className="mt-1 font-bold text-text">{profile.name}</p>
-              </div>
-              <div className="rounded-xl border border-border bg-surface-muted p-4">
-                <p className="text-sm font-semibold text-text-muted">Contacto</p>
-                <p className="mt-1 font-bold text-text">{profile.whatsappContact ?? profile.email}</p>
-              </div>
+          <form action={createBookingRequest} className="space-y-2 pb-28">
+            <div className="space-y-3">
+              <DateSelector days={dateAvailability} />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <FormField
-                helper="Puedes pedir hoy si el día sigue disponible. La primera versión usa reservas de día completo."
-                label="Fecha"
-              >
-                <Input defaultValue={defaultDate} min={defaultDate} name="bookingDate" required type="date" />
-              </FormField>
-              <div className="rounded-xl border border-border bg-surface-muted p-4">
-                <PriceDisplay amount={space.pricing.amount} currency={space.pricing.currency} label={space.pricing.label} />
-              </div>
-            </div>
-
-            <FormField helper="Opcional. Agrega algo útil para el admin." label="Nota">
-              <Textarea name="note" placeholder="Ej. Voy a grabar una entrevista corta." />
+            <FormField label="Opcional... ¿para que lo usarás?">
+              <Textarea name="note" placeholder="Ej. Voy a recibir a un cliente importante." />
             </FormField>
 
-            <Alert title="Qué pasa después" tone="info">
-              La fecha no queda bloqueada para todos hasta que el admin acepte la solicitud. Puedes revisar el estado desde tu página de reserva.
-            </Alert>
-
-            <SubmitButton className="w-full" pendingLabel="Creando...">
-              Crear solicitud
-            </SubmitButton>
+            <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-surface px-4 py-3 shadow-[0_-4px_24px_rgba(36,31,26,0.08)] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="truncate text-sm font-bold text-text">
+                  {profile.name} • {profile.email}
+                </p>
+                <SubmitButton className="min-h-14 w-full rounded-full px-5 sm:w-auto sm:min-w-48" pendingLabel="Creando..." size="lg">
+                  Crear solicitud
+                </SubmitButton>
+              </div>
+            </div>
           </form>
         </Card>
       </div>

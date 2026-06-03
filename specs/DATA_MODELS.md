@@ -66,8 +66,14 @@ Before a booking is approved, renter-facing screens should use the public locati
 - internal notes
 - status page token or public reference
 - source: renter request, internal manual booking
+- deleted at, nullable
+- deleted by user id, nullable
+- deleted reason, nullable; initially should_not_count
+- deleted note, nullable
 - created at
 - updated at
+
+For the admin cleanup flow in `specs/DELETE_PAST_BOOKINGS.md`, deleted bookings should use a soft-delete model. Normal booking, calendar, history, guide-access, and reporting queries should exclude records where deleted at is present.
 
 ## Calendar Slot / Booking
 

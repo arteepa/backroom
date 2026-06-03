@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
 import { createManualBooking } from "@/app/actions";
-import { BookingStatusBadge, PaymentStatusBadge } from "@/components/ui/badge";
+import { BookingListItem } from "@/components/booking-list-item";
 import { ButtonLink } from "@/components/ui/button";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { DateDisplay } from "@/components/ui/display";
+import { DeleteBookingRecordForm } from "@/components/delete-booking-record-form";
 import { FormField, Input, Select, Textarea, Checkbox } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
-import { getActiveSpace, getBookings, getSessionContext } from "@/lib/data";
+import { getActiveSpace, getBookings, getProfiles, getSessionContext } from "@/lib/data";
 import { getTodayDateInput } from "@/lib/utils";
 
 export default async function AdminCalendarPage({
@@ -15,9 +15,10 @@ export default async function AdminCalendarPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const [{ profile }, bookings, space, params] = await Promise.all([
+  const [{ profile }, bookings, profiles, space, params] = await Promise.all([
     getSessionContext(),
     getBookings(),
+    getProfiles(),
     getActiveSpace(),
     searchParams,
   ]);
@@ -31,9 +32,10 @@ export default async function AdminCalendarPage({
   }
 
   const defaultDate = getTodayDateInput(space.timezone);
+  const renterProfiles = profiles.filter((userProfile) => userProfile.role === "renter");
 
   return (
-    <SiteShell>
+    <SiteShell hideAdminButton>
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <section className="space-y-5">
           <div>
@@ -57,6 +59,19 @@ export default async function AdminCalendarPage({
             <form action={createManualBooking} className="space-y-4">
               <FormField label="Fecha">
                 <Input defaultValue={defaultDate} name="bookingDate" required type="date" />
+              </FormField>
+              <FormField
+                helper="Opcional. Si eliges un usuario, la reserva seguirá marcada como Manual, pero quedará vinculada a su perfil."
+                label="Vincular usuario existente"
+              >
+                <Select defaultValue="" name="requesterUserId">
+                  <option value="">Sin usuario vinculado</option>
+                  {renterProfiles.map((renterProfile) => (
+                    <option key={renterProfile.id} value={renterProfile.id}>
+                      {renterProfile.name} · {renterProfile.email}
+                    </option>
+                  ))}
+                </Select>
               </FormField>
               <FormField label="Nombre / título">
                 <Input name="requesterName" placeholder="Nombre de renter o bloqueo interno" />
@@ -101,14 +116,20 @@ export default async function AdminCalendarPage({
           </CardHeader>
           <div className="space-y-3">
             {bookings.map((booking) => (
-              <article className="rounded-xl border border-border bg-surface-muted p-4" key={booking.id}>
-                <div className="flex flex-wrap gap-2">
-                  <BookingStatusBadge status={booking.status} />
-                  <PaymentStatusBadge status={booking.paymentStatus} />
-                </div>
-                <h2 className="mt-3 font-bold text-text">{booking.requesterName}</h2>
-                <DateDisplay date={booking.date} label="Fecha" />
-              </article>
+              <BookingListItem
+                booking={booking}
+                footer={
+                  booking.status === "Booked" && booking.paymentStatus === "Unpaid" ? (
+                    <DeleteBookingRecordForm booking={booking} returnTo="/admin/calendar" />
+                  ) : null
+                }
+                key={booking.id}
+                requesterMeta={booking.requesterUserId ? "Usuario vinculado" : null}
+                showDetailLink={false}
+                showPrice={false}
+                showRequester
+                showSource
+              />
             ))}
           </div>
         </Card>

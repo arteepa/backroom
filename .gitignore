@@ -2,6 +2,7 @@
 .vercel/
 node_modules/
 tsconfig.tsbuildinfo
+.backroom-local/
 
 .env
 .env*.local
@@ -11,3 +12,4 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .vercel
+.env*

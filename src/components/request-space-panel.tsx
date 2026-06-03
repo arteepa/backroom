@@ -89,6 +89,11 @@ export function RequestSpaceCard({
         <ButtonLink className="w-full" href={href} size="lg">
           {buttonLabel}
         </ButtonLink>
+        {profile ? (
+          <ButtonLink className="w-full" href="/" variant="secondary">
+            Ver mi dashboard
+          </ButtonLink>
+        ) : null}
       </div>
     </Card>
   );

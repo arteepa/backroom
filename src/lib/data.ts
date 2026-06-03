@@ -3,6 +3,17 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { paraleloSpace, sampleBookings, starterGuideSections } from "@/lib/seed-data";
 import { toBookingStatus, toPaymentStatus } from "@/lib/status";
 import type { Booking, GuideSection, Space } from "@/lib/domain";
+import { isLocalMode } from "@/lib/env";
+import {
+  getLocalActiveSpace,
+  getLocalBookingById,
+  getLocalBookingDateAvailability,
+  getLocalBookingsForRequester,
+  getLocalBookings,
+  getLocalGuideSections,
+  getLocalProfiles,
+  getLocalSessionProfile,
+} from "@/lib/local-store";
 
 export type Profile = {
   email: string;
@@ -52,6 +63,8 @@ function mapSpace(row: {
 
 function mapBooking(row: {
   booking_date: string;
+  deleted_at: string | null;
+  deleted_reason: "should_not_count" | null;
   id: string;
   note: string | null;
   payment_status: "unpaid" | "paid";
@@ -60,10 +73,14 @@ function mapBooking(row: {
   quoted_offer_label: string;
   requester_contact_snapshot: string | null;
   requester_name_snapshot: string;
+  requester_user_id: string | null;
+  source: "renter_request" | "internal_manual";
   status: "pending_approval" | "booked" | "not_approved" | "canceled";
 }): Booking {
   return {
     date: row.booking_date,
+    deletedAt: row.deleted_at ?? undefined,
+    deletedReason: row.deleted_reason ?? undefined,
     id: row.id,
     note: row.note ?? undefined,
     paymentStatus: toPaymentStatus(row.payment_status),
@@ -72,11 +89,23 @@ function mapBooking(row: {
     quotedOfferLabel: row.quoted_offer_label,
     requesterContact: row.requester_contact_snapshot ?? "",
     requesterName: row.requester_name_snapshot,
+    requesterUserId: row.requester_user_id,
+    source: row.source,
     status: toBookingStatus(row.status),
   };
 }
 
 export const getSessionContext = cache(async () => {
+  if (isLocalMode()) {
+    const profile = await getLocalSessionProfile();
+
+    return {
+      profile,
+      supabase: null,
+      user: profile ? { email: profile.email, id: profile.id } : null,
+    };
+  }
+
   const supabase = await createServerSupabaseClient();
 
   if (!supabase) {
@@ -109,6 +138,10 @@ export const getSessionContext = cache(async () => {
 });
 
 export const getActiveSpace = cache(async () => {
+  if (isLocalMode()) {
+    return getLocalActiveSpace();
+  }
+
   const supabase = await createServerSupabaseClient();
 
   if (!supabase) {
@@ -121,6 +154,10 @@ export const getActiveSpace = cache(async () => {
 });
 
 export async function getGuideSections(spaceId: string, includeApprovedOnly = false): Promise<GuideSection[]> {
+  if (isLocalMode()) {
+    return getLocalGuideSections(includeApprovedOnly);
+  }
+
   const supabase = await createServerSupabaseClient();
 
   if (!supabase) {
@@ -149,6 +186,10 @@ export async function getGuideSections(spaceId: string, includeApprovedOnly = fa
 export async function getBookings() {
   const { profile, supabase } = await getSessionContext();
 
+  if (isLocalMode()) {
+    return getLocalBookings(profile);
+  }
+
   if (!supabase) {
     return sampleBookings;
   }
@@ -157,7 +198,7 @@ export async function getBookings() {
     return [];
   }
 
-  let query = supabase.from("bookings").select("*").order("booking_date", { ascending: true });
+  let query = supabase.from("bookings").select("*").is("deleted_at", null).order("booking_date", { ascending: true });
 
   if (profile.role !== "admin") {
     query = query.eq("requester_user_id", profile.id);
@@ -168,8 +209,71 @@ export async function getBookings() {
   return (data ?? []).map(mapBooking);
 }
 
+export async function getRenterBookings(profileId: string) {
+  const { supabase } = await getSessionContext();
+
+  if (isLocalMode()) {
+    return getLocalBookingsForRequester(profileId);
+  }
+
+  if (!supabase) {
+    return sampleBookings
+      .filter((booking) => !booking.deletedAt)
+      .filter((booking) => booking.requesterUserId === profileId)
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  const { data } = await supabase
+    .from("bookings")
+    .select("*")
+    .is("deleted_at", null)
+    .eq("requester_user_id", profileId)
+    .order("booking_date", { ascending: true });
+
+  return (data ?? []).map(mapBooking);
+}
+
+export async function getBookingDateAvailability(spaceId: string, dates: string[]) {
+  if (isLocalMode()) {
+    return getLocalBookingDateAvailability(dates);
+  }
+
+  const supabase = await createServerSupabaseClient();
+
+  if (!supabase) {
+    const bookedDates = new Set(sampleBookings.filter((booking) => booking.status === "Booked").map((booking) => booking.date));
+
+    return dates.map((date) => ({
+      date,
+      isAvailable: !bookedDates.has(date),
+    }));
+  }
+
+  return Promise.all(
+    dates.map(async (date) => {
+      const { data, error } = await supabase.rpc("is_booking_date_available", {
+        target_booking_date: date,
+        target_space_id: spaceId,
+      });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      return {
+        date,
+        isAvailable: Boolean(data),
+      };
+    }),
+  );
+}
+
 export async function getBookingById(id: string) {
   const { profile, supabase } = await getSessionContext();
+
+  if (isLocalMode()) {
+    return getLocalBookingById(id, profile);
+  }
 
   if (!supabase) {
     return sampleBookings.find((booking) => booking.id === id) ?? sampleBookings[1] ?? null;
@@ -186,6 +290,10 @@ export async function getBookingById(id: string) {
 
 export async function getProfiles() {
   const { profile, supabase } = await getSessionContext();
+
+  if (isLocalMode()) {
+    return getLocalProfiles(profile);
+  }
 
   if (!supabase || profile?.role !== "admin") {
     return [];

@@ -14,5 +14,7 @@ Use the files in `specs/` and `research/` for detailed context. Use `backroom_pr
 
 Do not invent missing details. If something is unclear, preserve it and mark it as needing clarification. Prefer small, reviewable changes and update `DECISIONS.md` or `TODO.md` when decisions or task statuses change.
 
+Production deploys use `https://backroom-os.vercel.app` only. Do not reference other Vercel deployment URLs unless the user explicitly changes this.
+
 For UI work, use the design system and UI kit first. Avoid duplicated components, create new components only when needed, and keep them aligned with the established design direction so shared component updates can improve the whole app.
 

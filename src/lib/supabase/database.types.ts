@@ -7,6 +7,10 @@ export type Database = {
         Row: {
           booking_date: string;
           created_at: string;
+          deleted_at: string | null;
+          deleted_by_user_id: string | null;
+          deleted_note: string | null;
+          deleted_reason: "should_not_count" | null;
           id: string;
           internal_notes: string | null;
           note: string | null;
@@ -111,6 +115,13 @@ export type Database = {
           target_space_id: string;
         };
         Returns: boolean;
+      };
+      delete_booking_that_should_not_count: {
+        Args: {
+          deletion_note?: string | null;
+          target_booking_id: string;
+        };
+        Returns: undefined;
       };
     };
     Enums: {

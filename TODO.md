@@ -10,9 +10,17 @@ This file tracks actionable work for backroom.
 
 ## Done
 
+- Made `/` the signed-in renter dashboard home, kept `/me` as a compatibility redirect, and moved the public active space page to the derived slug route `/paralelo`.
+- Added optional Telegram alerts for new renter-created booking requests.
+- Added the renter dashboard focused on the renter's relationship with the active space, including pending approval requests, unpaid approved bookings, and user booking history.
+- Added source badges for manual vs user-created bookings and allowed admin-created manual bookings to link to an existing renter profile.
+- Created the live renter profile for `psic.aleduenas@gmail.com` and linked the 8 historical Itzel rentals to that renter.
+- Added a local demo mode for full renter/admin UI testing without Supabase or magic links.
+- Imported the 17 historical Paralelo rental records into the live Supabase booking history.
+- Added a Supabase migration for the historical rental import with a rollback marker.
 - Created the live Supabase organization/project for the first deploy.
 - Applied the initial Supabase migration to the live project.
-- Configured Supabase auth redirect URLs for `https://backroom-ecru.vercel.app`.
+- Configured Supabase auth redirect URLs for `https://backroom-os.vercel.app`.
 - Set Vercel production environment variables for Supabase and `BACKROOM_ADMIN_EMAIL`.
 - Bootstrapped `pablo@tiemposmejores.org` as the first admin account.
 - Redeployed production after live Supabase environment variables were configured.
@@ -23,9 +31,12 @@ This file tracks actionable work for backroom.
 - Implemented admin dashboard with pending request review, accept/reject actions, payment status updates, and booking history.
 - Implemented admin-created renter profiles with email, name, and WhatsApp/contact information.
 - Implemented admin calendar/manual booking and internal block entry.
+- Implemented admin cleanup for unpaid Booked records that did not happen or will not happen, including past, same-day, and future dates.
+- Applied the live Supabase migration for soft-deleted booking records.
+- Deployed the cleanup feature to Vercel production at `https://backroom-os.vercel.app`.
 - Implemented editable space settings for pricing, public/private location, timezone, and WhatsApp content.
 - Implemented editable guide sections with public summary vs approved-booking-only visibility.
-- Deployed the first Vercel build at `https://backroom-ecru.vercel.app`.
+- Deployed the first Vercel build at `https://backroom-os.vercel.app`.
 - Initialized the Next.js + TypeScript app foundation.
 - Added Tailwind CSS with design-system tokens from `specs/DESIGN_SYSTEM.md`.
 - Built the first shared local Tailwind UI components before one-off screens.
@@ -97,7 +108,6 @@ This file tracks actionable work for backroom.
 - Add receipts.
 - Add payment reminders.
 - Add automatic paid/unpaid status updates.
-- Add a public space profile page.
 - Add photos, capacity, amenities, and accessibility notes.
 - Add lightweight ops dashboard features.
 - Add booking checklist templates.

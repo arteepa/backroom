@@ -25,7 +25,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-Without Supabase environment variables, the app can still show local seed/fallback data. Auth, admin, booking, and write flows need Supabase configured.
+Without Supabase environment variables, the app can still show local seed/fallback data. For full local UI testing without Supabase or magic links, use local demo mode.
 
 ## Environment Variables
 
@@ -36,7 +36,24 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 BACKROOM_ADMIN_EMAIL=
+BACKROOM_LOCAL_MODE=0
+BACKROOM_TELEGRAM_BOT_TOKEN=
+BACKROOM_TELEGRAM_CHAT_ID=
 ```
+
+Telegram booking request alerts are optional. Set both `BACKROOM_TELEGRAM_BOT_TOKEN` and `BACKROOM_TELEGRAM_CHAT_ID` to send a Telegram message when a renter creates a booking request. If either value is missing, booking requests still work and notifications stay disabled.
+
+## Local Demo Mode
+
+Use this for full local UI testing without Supabase, Inbucket, or magic links:
+
+```bash
+BACKROOM_LOCAL_MODE=1 npm run dev
+```
+
+Then open `http://localhost:3000/login` and choose a local persona. Local demo mode stores editable data in `.backroom-local/state.json`, which is ignored by git. Delete `.backroom-local/` to reset the demo data.
+
+Local demo mode is for development only. Production still uses Supabase and magic-link access.
 
 ## Fast Local Iteration
 
@@ -70,7 +87,7 @@ Local magic-link emails are available in Supabase Inbucket, usually at `http://1
 
 ## Deploy
 
-The app deploys to Vercel. The database and auth run on Supabase.
+The app deploys to Vercel at `https://backroom-os.vercel.app`. The database and auth run on Supabase.
 
 For app changes:
 
@@ -89,6 +106,13 @@ NEXT_PUBLIC_SUPABASE_URL
 NEXT_PUBLIC_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY
 BACKROOM_ADMIN_EMAIL
+```
+
+Optional production notification variables:
+
+```bash
+BACKROOM_TELEGRAM_BOT_TOKEN
+BACKROOM_TELEGRAM_CHAT_ID
 ```
 
 Supabase auth redirect URLs must include the production callback URL and any local callback URLs used for development.

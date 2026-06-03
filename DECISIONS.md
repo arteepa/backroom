@@ -183,6 +183,16 @@ Implications: Contact forms, stored contact messages, and an admin contact inbox
 
 Source/notes: User clarification on 2026-05-24.
 
+## 2026-06-02 — Use Telegram for first booking request alerts
+
+Decision: New renter-created booking requests should send an optional Telegram alert to the operator when Telegram bot credentials are configured.
+
+Reason: Telegram gives the operator a real phone notification with a lighter setup than WhatsApp Business API automation, which remains deferred for the MVP.
+
+Implications: Booking creation must keep working when Telegram is not configured or delivery fails. WhatsApp stays available as a direct contact channel, not as automated API messaging.
+
+Source/notes: User selected Telegram as the notification channel on 2026-06-02.
+
 ## Unknown date — Provide editable guide/info content
 
 Decision: Users should have access to practical instructions about the space, and the admin should be able to edit that content.
@@ -263,6 +273,16 @@ Implications: Admin history views should include booked rentals, Not approved bo
 
 Source/notes: User clarification on 2026-05-24.
 
+## 2026-05-25 — Allow admin cleanup for bookings that did not happen
+
+Decision: Admins should be able to delete unpaid Booked records that did not actually happen or will not happen, including past, same-day, and future bookings, using a narrow admin-only cleanup flow documented in `specs/DELETE_PAST_BOOKINGS.md`.
+
+Reason: Booking history, availability, and payment/revenue views should reflect what is real. A booked record that was a no-show, mistaken manual entry, mistaken approval, placeholder block, duplicate, or known future/same-day non-use can make the calendar or history misleading.
+
+Implications: Normal history remains preserved by default. Canceled, Not approved, and Deleted should stay conceptually separate. The cleanup action should not apply to paid records for MVP and should use soft deletion fields so the app can hide the record from normal views without losing basic audit context. Deleted future or same-day records should no longer block availability.
+
+Source/notes: User request on 2026-05-25; detailed spec in `specs/DELETE_PAST_BOOKINGS.md`.
+
 ## 2026-05-24 — Defer recurring weekday bookings until after MVP
 
 Decision: Recurring weekday bookings are a post-MVP backlog feature. A renter should eventually be able to book the same weekday repeatedly through an end date.
@@ -322,6 +342,26 @@ Reason: This stack keeps the MVP practical and lightweight while providing the m
 Implications: Keep the implementation portable where reasonable. Use Supabase primarily for Postgres and magic-link auth at first, avoid unnecessary dependence on Supabase-only extras such as Storage, Edge Functions, or Realtime unless the MVP truly needs them, and avoid Vercel-specific services such as Vercel KV, Blob, or Edge Config for core product data. Isolate Supabase client/auth calls behind small local modules so the app can migrate later to another Postgres host or deployment platform with less friction.
 
 Source/notes: User decision on 2026-05-24 after comparing Vercel/Fly.io and Supabase alternatives.
+
+## 2026-05-26 — Use backroom-os.vercel.app as the canonical production URL
+
+Decision: All deploys, smoke tests, auth redirect configuration, and production references should use `https://backroom-os.vercel.app` as the single production domain.
+
+Reason: The project should have one stable production URL so deploy checks, Supabase auth redirects, and agent or operator workflows do not drift across alternate Vercel project URLs.
+
+Implications: Treat `https://backroom-os.vercel.app` as the only production deploy target in project memory, README, and agent instructions. Do not reference or suggest other Vercel deployment URLs unless the user explicitly changes this decision.
+
+Source/notes: User clarification on 2026-05-26.
+
+## 2026-05-25 — Add local demo mode for full UI testing
+
+Decision: Add a local-only demo mode enabled with `BACKROOM_LOCAL_MODE=1` so the app can run renter and admin flows without Supabase, Inbucket, or magic links.
+
+Reason: Full local UI testing was too slow because authenticated flows required Supabase setup and email-link handling. A local persona switcher and JSON-backed store make UI iteration faster while preserving the deployed Supabase path.
+
+Implications: Production remains Supabase + magic-link based unless a separate product decision changes it. Local demo state is stored outside git in `.backroom-local/state.json`, seeded from app data, and should mirror the important booking rules used by the real data layer.
+
+Source/notes: User selected the local demo mode path on 2026-05-25.
 
 ## 2026-05-24 — Seed the first admin from configuration
 
@@ -392,6 +432,36 @@ Reason: The operator may need to record bookings that happen outside the renter-
 Implications: The admin calendar manager should let the admin create either a normal manually-entered booking or an unavailable/internal block. Manual bookings can include requester/contact snapshots, booking status, payment status, and internal notes.
 
 Source/notes: User selected full manual booking with optional renter/contact and payment status on 2026-05-24.
+
+## 2026-06-02 — Keep manual booking source distinct from linked users
+
+Decision: A booking manually added by an admin stays marked as `internal_manual` even when it is linked to an existing renter profile.
+
+Reason: The admin needs to distinguish bookings entered after an outside-platform conversation from bookings actually submitted by a renter through the platform.
+
+Implications: Manual booking forms can store `requester_user_id` for renter visibility/history, but source badges and future reporting should still treat those records as admin-entered manual bookings.
+
+Source/notes: User request on 2026-06-02.
+
+## 2026-06-02 — Superseded: use `/me` for the renter dashboard
+
+Decision: The renter dashboard should live at `/me` instead of `/bookings`. This was superseded later on 2026-06-02 by making `/` the renter dashboard home.
+
+Reason: The page represents the renter's relationship with the one active MVP space, not only a booking list.
+
+Implications: Historical context only. Current renter-facing navigation and cache revalidation should use `/`, while `/me` can redirect to `/` for compatibility.
+
+Source/notes: User request on 2026-06-02.
+
+## 2026-06-02 — Use `/` for the renter dashboard and a slug route for the space page
+
+Decision: The signed-in renter dashboard should be the home page at `/`. If a visitor is not logged in, they should see the login flow for `/`. The public page for the active space should live at a root-level space slug route, currently `/paralelo`, with `/me` redirecting to `/` for compatibility.
+
+Reason: The renter dashboard is now the primary home experience, while the public space information needs its own shareable URL.
+
+Implications: Renter-facing navigation and dashboard cache revalidation should point to `/`. Public space links and public guide/settings cache revalidation should point to the active space slug path. Until the data model has a stored slug field, the app derives the slug from the active space name instead of exposing the UUID-backed space id.
+
+Source/notes: User request on 2026-06-02.
 
 ## 2026-05-24 — Start implementation with foundation, data, and auth
 

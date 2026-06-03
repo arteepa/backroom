@@ -42,6 +42,11 @@ Use `backroom_project_knowledge.md` when you need to verify original context.
 - Do not fill gaps with assumptions unless explicitly asked.
 - If an assumption is necessary to proceed, state it clearly.
 
+## Deployment
+
+- Production deploys use `https://backroom-os.vercel.app` only.
+- Do not reference or suggest other Vercel deployment URLs unless the user explicitly changes this.
+
 ## Making Changes
 
 - Prefer small, shippable changes.

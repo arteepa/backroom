@@ -42,4 +42,5 @@ If you need to verify original wording or recover context, read `backroom_projec
 - Future direction: `ROADMAP.md`
 - Decisions: `DECISIONS.md`
 - Tasks: `TODO.md`
+- Production URL: `https://backroom-os.vercel.app`
 

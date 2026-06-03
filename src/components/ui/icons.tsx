@@ -62,6 +62,31 @@ export function GuideIcon({ className }: IconProps) {
   );
 }
 
+export function NoteIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={cn("size-6", className)}
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M8 5.5h7.2a1.5 1.5 0 0 1 1.5 1.5V17l-3-1.75-3 1.75-3-1.75-3 1.75V7a1.5 1.5 0 0 1 1.5-1.5H8Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.75"
+      />
+      <path
+        d="M9.5 10.5h5M9.5 13.5h3.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.75"
+      />
+    </svg>
+  );
+}
+
 export function AvailabilityIcon({ className }: IconProps) {
   return (
     <svg

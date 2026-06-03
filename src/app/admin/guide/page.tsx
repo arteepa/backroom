@@ -27,7 +27,7 @@ export default async function AdminGuidePage({
   const sections = await getGuideSections(space.id, true);
 
   return (
-    <SiteShell>
+    <SiteShell hideAdminButton>
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>

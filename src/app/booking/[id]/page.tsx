@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { BookingStatusBadge, PaymentStatusBadge } from "@/components/ui/badge";
+import { BookingSourceBadge, BookingStatusBadge, PaymentStatusBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert } from "@/components/ui/alert";
@@ -7,6 +7,7 @@ import { DateDisplay, PriceDisplay } from "@/components/ui/display";
 import { SiteShell } from "@/components/site-shell";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { getActiveSpace, getBookingById, getGuideSections, getSessionContext } from "@/lib/data";
+import { getSpacePath } from "@/lib/routes";
 
 export default async function BookingStatusPage({ params }: { params: Promise<{ id: string }> }) {
   const [{ id }, { profile }] = await Promise.all([params, getSessionContext()]);
@@ -19,6 +20,40 @@ export default async function BookingStatusPage({ params }: { params: Promise<{ 
 
   if (!booking) {
     notFound();
+  }
+
+  const spacePath = getSpacePath(space);
+
+  if (booking.deletedAt) {
+    return (
+      <SiteShell>
+        <div className="mx-auto max-w-4xl space-y-6">
+          <div>
+            <p className="text-sm font-semibold text-accent">Estado de reserva</p>
+            <h1 className="mt-2 text-4xl font-bold tracking-tight text-text">{space.name}</h1>
+          </div>
+
+          <Alert title="Registro no disponible" tone="warning">
+            Este registro de reserva ya no está disponible. Contacta al anfitrión si necesitas ayuda.
+          </Alert>
+
+          <Card>
+            <DateDisplay date={booking.date} label="Fecha del registro" />
+          </Card>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={spacePath} variant="secondary">
+              Volver al espacio
+            </ButtonLink>
+            <WhatsAppButton
+              label={`Contactar a ${space.whatsapp.contactLabel}`}
+              message={`Hola, tengo una duda sobre mi reserva en ${space.name}.`}
+              phone={space.whatsapp.phone}
+            />
+          </div>
+        </div>
+      </SiteShell>
+    );
   }
 
   const approvedGuide = booking.status === "Booked" ? await getGuideSections(space.id, true) : [];
@@ -38,6 +73,7 @@ export default async function BookingStatusPage({ params }: { params: Promise<{ 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-4">
               <div className="flex flex-wrap gap-2">
+                {profile.role === "admin" ? <BookingSourceBadge source={booking.source} /> : null}
                 <BookingStatusBadge status={booking.status} />
                 <PaymentStatusBadge status={booking.paymentStatus} />
               </div>
@@ -75,7 +111,7 @@ export default async function BookingStatusPage({ params }: { params: Promise<{ 
         ) : null}
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/" variant="secondary">
+          <ButtonLink href={spacePath} variant="secondary">
             Volver al espacio
           </ButtonLink>
           <WhatsAppButton

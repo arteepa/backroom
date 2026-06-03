@@ -1,19 +1,61 @@
 import { redirect } from "next/navigation";
 import { acceptBookingRequest, rejectBookingRequest, signOut, updatePaymentStatus } from "@/app/actions";
-import { BookingStatusBadge, PaymentStatusBadge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { BookingListItem } from "@/components/booking-list-item";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DeleteBookingRecordForm } from "@/components/delete-booking-record-form";
 import { EmptyState } from "@/components/ui/empty-state";
-import { DateDisplay, PriceDisplay, StatusSummary } from "@/components/ui/display";
+import { PriceDisplay, StatusSummary } from "@/components/ui/display";
 import { Select } from "@/components/ui/form-field";
 import { SiteShell } from "@/components/site-shell";
 import { getActiveSpace, getBookings, getSessionContext } from "@/lib/data";
+import type { Booking } from "@/lib/domain";
+
+type HistorySort = "date_desc" | "date_asc" | "renter_asc";
+
+const historySortLabels: Record<HistorySort, string> = {
+  date_asc: "Fecha: más antigua primero",
+  date_desc: "Fecha: más reciente primero",
+  renter_asc: "Renter: A-Z",
+};
+
+function getHistorySort(value?: string): HistorySort {
+  if (value === "date_asc" || value === "renter_asc") {
+    return value;
+  }
+
+  return "date_desc";
+}
+
+function compareRenterName(a: Booking, b: Booking) {
+  const nameComparison = a.requesterName.localeCompare(b.requesterName, "es", { sensitivity: "base" });
+
+  if (nameComparison !== 0) {
+    return nameComparison;
+  }
+
+  return b.date.localeCompare(a.date);
+}
+
+function sortHistoryBookings(bookings: Booking[], sort: HistorySort) {
+  return [...bookings].sort((a, b) => {
+    if (sort === "date_asc") {
+      return a.date.localeCompare(b.date);
+    }
+
+    if (sort === "renter_asc") {
+      return compareRenterName(a, b);
+    }
+
+    return b.date.localeCompare(a.date);
+  });
+}
 
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; historySort?: string }>;
 }) {
   const [{ profile }, space, bookings, params] = await Promise.all([
     getSessionContext(),
@@ -33,9 +75,12 @@ export default async function AdminPage({
   const pendingBookings = bookings.filter((booking) => booking.status === "Pending approval");
   const bookedBookings = bookings.filter((booking) => booking.status === "Booked");
   const historyBookings = bookings.filter((booking) => booking.status !== "Pending approval");
+  const manualBookings = bookings.filter((booking) => booking.source === "internal_manual");
+  const historySort = getHistorySort(params.historySort);
+  const sortedHistoryBookings = sortHistoryBookings(historyBookings, historySort);
 
   return (
-    <SiteShell>
+    <SiteShell hideAdminButton>
       <div className="space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -76,7 +121,7 @@ export default async function AdminPage({
         <section className="grid gap-4 sm:grid-cols-3">
           <StatusSummary label="Pendientes" value={pendingBookings.length} />
           <StatusSummary label="Reservadas" value={bookedBookings.length} />
-          <StatusSummary label="Bloqueos internos" value={0} />
+          <StatusSummary label="Manuales" value={manualBookings.length} />
         </section>
 
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
@@ -90,40 +135,33 @@ export default async function AdminPage({
             {pendingBookings.length > 0 ? (
               <div className="space-y-4">
                 {pendingBookings.map((booking) => (
-                  <article className="rounded-xl border border-border bg-surface-muted p-4" key={booking.id}>
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
-                        <div className="flex flex-wrap gap-2">
-                          <BookingStatusBadge status={booking.status} />
-                          <PaymentStatusBadge status={booking.paymentStatus} />
-                        </div>
-                        <h2 className="mt-3 text-lg font-bold text-text">{booking.requesterName}</h2>
-                        <p className="text-sm text-text-muted">{booking.requesterContact}</p>
-                      </div>
-                      <PriceDisplay amount={booking.quotedAmount} currency={booking.quotedCurrency} label={booking.quotedOfferLabel} />
-                    </div>
-                    <div className="mt-4">
-                      <DateDisplay date={booking.date} label="Fecha solicitada" />
-                    </div>
-                    {booking.note ? <p className="mt-4 text-sm leading-6 text-text-muted">{booking.note}</p> : null}
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      <ButtonLink href={`/booking/${booking.id}`} size="sm">
-                        Abrir detalle
-                      </ButtonLink>
-                      <form action={acceptBookingRequest}>
-                        <input name="bookingId" type="hidden" value={booking.id} />
-                        <SubmitButton pendingLabel="Aceptando..." size="sm" variant="secondary">
-                          Aceptar
-                        </SubmitButton>
-                      </form>
-                      <form action={rejectBookingRequest}>
-                        <input name="bookingId" type="hidden" value={booking.id} />
-                        <SubmitButton pendingLabel="Rechazando..." size="sm" variant="destructive">
-                          Rechazar
-                        </SubmitButton>
-                      </form>
-                    </div>
-                  </article>
+                  <BookingListItem
+                    actions={
+                      <>
+                        <form action={rejectBookingRequest}>
+                          <input name="bookingId" type="hidden" value={booking.id} />
+                          <SubmitButton
+                            className="min-h-8 rounded-full px-3 text-xs"
+                            pendingLabel="Rechazando..."
+                            size="sm"
+                            variant="secondary"
+                          >
+                            Rechazar
+                          </SubmitButton>
+                        </form>
+                        <form action={acceptBookingRequest}>
+                          <input name="bookingId" type="hidden" value={booking.id} />
+                          <SubmitButton className="min-h-8 rounded-full px-3 text-xs" pendingLabel="Aceptando..." size="sm">
+                            Aceptar
+                          </SubmitButton>
+                        </form>
+                      </>
+                    }
+                    booking={booking}
+                    key={booking.id}
+                    showRequester
+                    showSource
+                  />
                 ))}
               </div>
             ) : (
@@ -167,33 +205,62 @@ export default async function AdminPage({
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Historial</CardTitle>
-            <CardDescription>Reservas aprobadas, no aprobadas y canceladas con pago separado.</CardDescription>
+          <CardHeader className="gap-4 sm:flex sm:items-end sm:justify-between sm:space-y-0">
+            <div className="space-y-1">
+              <CardTitle>Historial</CardTitle>
+              <CardDescription>Reservas aprobadas, no aprobadas y canceladas con pago separado.</CardDescription>
+            </div>
+            <form action="/admin" className="flex flex-col gap-2 sm:min-w-72 sm:flex-row sm:items-end" method="get">
+              <label className="block flex-1 space-y-2">
+                <span className="text-sm font-semibold text-text">Ordenar por</span>
+                <Select defaultValue={historySort} name="historySort">
+                  {Object.entries(historySortLabels).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+              <Button className="sm:mb-px" size="sm" type="submit" variant="secondary">
+                Ordenar
+              </Button>
+            </form>
           </CardHeader>
           {historyBookings.length > 0 ? (
             <div className="space-y-3">
-              {historyBookings.map((booking) => (
-                <article className="grid gap-4 rounded-xl border border-border bg-surface-muted p-4 md:grid-cols-[1fr_auto]" key={booking.id}>
-                  <div>
-                    <div className="flex flex-wrap gap-2">
-                      <BookingStatusBadge status={booking.status} />
-                      <PaymentStatusBadge status={booking.paymentStatus} />
-                    </div>
-                    <h2 className="mt-3 font-bold text-text">{booking.requesterName}</h2>
-                    <DateDisplay date={booking.date} label="Fecha" />
-                  </div>
-                  <form action={updatePaymentStatus} className="flex items-end gap-2">
-                    <input name="bookingId" type="hidden" value={booking.id} />
-                    <Select defaultValue={booking.paymentStatus === "Paid" ? "paid" : "unpaid"} name="paymentStatus">
-                      <option value="unpaid">Unpaid</option>
-                      <option value="paid">Paid</option>
-                    </Select>
-                    <SubmitButton pendingLabel="Guardando..." size="sm" variant="secondary">
-                      Guardar pago
-                    </SubmitButton>
-                  </form>
-                </article>
+              {sortedHistoryBookings.map((booking) => (
+                <BookingListItem
+                  actions={
+                    <form action={updatePaymentStatus} className="flex items-center gap-1.5">
+                      <input name="bookingId" type="hidden" value={booking.id} />
+                      <Select
+                        className="min-h-8 w-auto rounded-full px-2 text-sm shadow-none"
+                        defaultValue={booking.paymentStatus === "Paid" ? "paid" : "unpaid"}
+                        name="paymentStatus"
+                      >
+                        <option value="unpaid">Unpaid</option>
+                        <option value="paid">Paid</option>
+                      </Select>
+                      <SubmitButton
+                        className="min-h-8 rounded-full px-3 text-xs"
+                        pendingLabel="Guardando..."
+                        size="sm"
+                        variant="secondary"
+                      >
+                        Guardar
+                      </SubmitButton>
+                    </form>
+                  }
+                  booking={booking}
+                  footer={
+                    booking.status === "Booked" && booking.paymentStatus === "Unpaid" ? (
+                      <DeleteBookingRecordForm booking={booking} returnTo="/admin" />
+                    ) : null
+                  }
+                  key={booking.id}
+                  showRequester
+                  showSource
+                />
               ))}
             </div>
           ) : (

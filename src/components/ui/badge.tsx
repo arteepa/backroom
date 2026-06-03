@@ -9,8 +9,10 @@ export type BadgeVariant =
   | "canceled"
   | "unavailable"
   | "blocked"
+  | "manual"
   | "paid"
-  | "unpaid";
+  | "unpaid"
+  | "user";
 
 const badgeClasses: Record<BadgeVariant, string> = {
   available: "bg-success-subtle text-success",
@@ -20,8 +22,10 @@ const badgeClasses: Record<BadgeVariant, string> = {
   canceled: "bg-surface-muted text-text-muted",
   unavailable: "bg-surface-muted text-text-muted",
   blocked: "bg-surface-muted text-text-muted",
+  manual: "bg-accent/10 text-accent",
   paid: "bg-success-subtle text-success",
   unpaid: "bg-warning-subtle text-warning",
+  user: "bg-primary-subtle text-primary",
 };
 
 type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
@@ -54,6 +58,14 @@ export function BookingStatusBadge({ status }: { status: "Pending approval" | "B
 
 export function PaymentStatusBadge({ status }: { status: "Unpaid" | "Paid" }) {
   return <Badge variant={status === "Paid" ? "paid" : "unpaid"}>{status}</Badge>;
+}
+
+export function BookingSourceBadge({ source }: { source: "renter_request" | "internal_manual" }) {
+  return (
+    <Badge variant={source === "internal_manual" ? "manual" : "user"}>
+      {source === "internal_manual" ? "Agregada manualmente" : "Creada por usuario"}
+    </Badge>
+  );
 }
 
 export function AvailabilityBadge({

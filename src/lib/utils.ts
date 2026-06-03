@@ -52,12 +52,21 @@ export function isDateInputValue(value: string) {
   );
 }
 
-export function formatDisplayDate(date: string) {
-  return new Intl.DateTimeFormat("es-MX", {
+function capitalizeWord(value: string) {
+  return value.charAt(0).toLocaleUpperCase("es-MX") + value.slice(1);
+}
+
+export function formatDisplayDate(date: string, options?: { includeYear?: boolean }) {
+  const includeYear = options?.includeYear ?? true;
+  const parts = new Intl.DateTimeFormat("es-MX", {
     weekday: "long",
     day: "numeric",
     month: "long",
-    year: "numeric",
     timeZone: "America/Hermosillo",
-  }).format(new Date(`${date}T12:00:00-07:00`));
+    ...(includeYear ? { year: "numeric" } : {}),
+  }).formatToParts(new Date(`${date}T12:00:00-07:00`));
+
+  return parts
+    .map((part) => (part.type === "weekday" || part.type === "month" ? capitalizeWord(part.value) : part.value))
+    .join("");
 }
