@@ -114,7 +114,11 @@ export async function requestMagicLink(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/login?sent=0&error=${encodeURIComponent(error.message)}`);
+    const message =
+      error.message.toLowerCase().includes("signups not allowed for otp")
+        ? "Este correo todavía no puede recibir un link de acceso. Avísale al admin para que active tu cuenta."
+        : error.message;
+    redirect(`/login?sent=0&error=${encodeURIComponent(message)}`);
   }
 
   redirect(`/login?sent=1&email=${encodeURIComponent(email)}`);

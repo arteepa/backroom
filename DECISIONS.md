@@ -353,6 +353,26 @@ Implications: Treat `https://backroom-os.vercel.app` as the only production depl
 
 Source/notes: User clarification on 2026-05-26.
 
+## 2026-06-02 — Keep the Vercel alias on the canonical production URL
+
+Decision: After any Vercel production deploy, verify that `https://backroom-os.vercel.app` points to the newest production deployment. If the Vercel CLI shows generated project/deployment URLs such as `backroom-peach.vercel.app`, `backroomos-*.vercel.app`, or `backroomos-pablos-projects-*.vercel.app`, treat them only as internal Vercel deployment identifiers, not as product URLs.
+
+Reason: The Vercel project can report generated URLs as its latest production URL, and the canonical alias can lag behind a new deployment unless it is checked or reassigned. That caused agents to inspect or deploy against non-canonical URLs even though project memory already named `https://backroom-os.vercel.app` as production.
+
+Implications: Deploy workflows should build/test, push or deploy, then inspect/smoke-test `https://backroom-os.vercel.app` specifically. If the alias is stale, point it at the latest ready production deployment before reporting success. Do not consider a deploy complete because a generated Vercel URL is ready.
+
+Source/notes: User correction on 2026-06-02 after a deploy was created under generated Vercel URLs while the canonical URL still pointed at an older deployment.
+
+## 2026-06-03 — Create renter auth users only through Supabase Auth
+
+Decision: Renter accounts must be created through Supabase Auth (`auth.admin.createUser` or the `/admin/users` flow), not by inserting rows directly into `auth.users`.
+
+Reason: A production renter was created with raw SQL during a historical booking import. The row existed in `public.profiles` and looked valid in SQL, but Supabase Auth could not see it (`instance_id` was null), so magic links failed with `Signups not allowed for otp`.
+
+Implications: Use `/admin/users` for new renters. If an auth row was created manually, repair it with `scripts/repair-renter-auth.sh` instead of patching SQL by hand. Keep magic-link login restricted with `shouldCreateUser: false`.
+
+Source/notes: First production renter login failure on 2026-06-03.
+
 ## 2026-05-25 — Add local demo mode for full UI testing
 
 Decision: Add a local-only demo mode enabled with `BACKROOM_LOCAL_MODE=1` so the app can run renter and admin flows without Supabase, Inbucket, or magic links.

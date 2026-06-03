@@ -95,7 +95,7 @@ For app changes:
 npm run build
 ```
 
-Then deploy through Vercel.
+Then deploy through Vercel and verify `https://backroom-os.vercel.app` specifically. If Vercel reports a generated URL such as `backroom-peach.vercel.app` or `backroomos-*.vercel.app`, treat it as an internal deployment identifier only. The deploy is not complete until the canonical alias points at the newest ready production deployment and the canonical URL has been smoke-tested.
 
 For database changes, add a Supabase migration in `supabase/migrations/` and apply it to Supabase before deploying app code that depends on it.
 

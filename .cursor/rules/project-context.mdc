@@ -27,3 +27,5 @@ Update `TODO.md` when task status changes or new actionable work is discovered.
 
 Production deploys use `https://backroom-os.vercel.app` only. Do not reference other Vercel deployment URLs unless the user explicitly changes this.
 
+Vercel may show generated project/deployment URLs such as `backroom-peach.vercel.app`, `backroomos-*.vercel.app`, or `backroomos-pablos-projects-*.vercel.app`. Treat those as internal deployment identifiers only. After every production deploy, verify that `https://backroom-os.vercel.app` points to the newest ready deployment and smoke-test that canonical URL before reporting success.
+

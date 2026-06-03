@@ -5,6 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "bootstrap:admin": "tsx scripts/bootstrap-admin.ts",
+    "repair:renter-auth": "bash scripts/repair-renter-auth.sh",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },

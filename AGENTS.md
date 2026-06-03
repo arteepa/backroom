@@ -46,6 +46,7 @@ Use `backroom_project_knowledge.md` when you need to verify original context.
 
 - Production deploys use `https://backroom-os.vercel.app` only.
 - Do not reference or suggest other Vercel deployment URLs unless the user explicitly changes this.
+- Vercel-generated URLs such as `backroom-peach.vercel.app`, `backroomos-*.vercel.app`, or `backroomos-pablos-projects-*.vercel.app` are internal deployment identifiers only. After deploying, confirm the canonical alias `https://backroom-os.vercel.app` points at the newest ready production deployment and smoke-test that URL before reporting success.
 
 ## Making Changes
 

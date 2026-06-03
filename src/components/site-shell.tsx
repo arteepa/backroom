@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
-import { getActiveSpace, getSessionContext } from "@/lib/data";
+import { getSessionContext } from "@/lib/data";
 import { isLocalMode } from "@/lib/env";
-import { getSpacePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export async function SiteShell({
@@ -13,9 +12,8 @@ export async function SiteShell({
   children: ReactNode;
   hideAdminButton?: boolean;
 }) {
-  const [{ profile }, space] = await Promise.all([getSessionContext(), getActiveSpace()]);
+  const { profile } = await getSessionContext();
   const localMode = isLocalMode();
-  const spacePath = getSpacePath(space);
 
   return (
     <div className="flex min-h-screen flex-col">

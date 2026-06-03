@@ -4,17 +4,17 @@ This file tracks actionable work for backroom.
 
 ## Now
 
-- Open the magic link sent to `pablo@tiemposmejores.org` and test the admin dashboard.
-- Create the first renter profile from `/admin/users`.
-- Test the renter magic-link flow, booking request creation, admin approval, and approved booking status page.
+- Ask the repaired renter to try `/login` again and confirm she receives the magic link.
 
 ## Done
 
+- Deployed the clearer Spanish login error message to production at `https://backroom-os.vercel.app`.
+- Repaired production auth for the first renter after a manually inserted `auth.users` row blocked magic links; restored the renter profile and relinked 10 bookings.
 - Made `/` the signed-in renter dashboard home, kept `/me` as a compatibility redirect, and moved the public active space page to the derived slug route `/paralelo`.
 - Added optional Telegram alerts for new renter-created booking requests.
 - Added the renter dashboard focused on the renter's relationship with the active space, including pending approval requests, unpaid approved bookings, and user booking history.
 - Added source badges for manual vs user-created bookings and allowed admin-created manual bookings to link to an existing renter profile.
-- Created the live renter profile for `psic.aleduenas@gmail.com` and linked the 8 historical Itzel rentals to that renter.
+- Created the live renter profile for the first renter and linked the 8 historical rentals to that renter.
 - Added a local demo mode for full renter/admin UI testing without Supabase or magic links.
 - Imported the 17 historical Paralelo rental records into the live Supabase booking history.
 - Added a Supabase migration for the historical rental import with a rollback marker.
@@ -22,7 +22,7 @@ This file tracks actionable work for backroom.
 - Applied the initial Supabase migration to the live project.
 - Configured Supabase auth redirect URLs for `https://backroom-os.vercel.app`.
 - Set Vercel production environment variables for Supabase and `BACKROOM_ADMIN_EMAIL`.
-- Bootstrapped `pablo@tiemposmejores.org` as the first admin account.
+- Bootstrapped the configured first admin account.
 - Redeployed production after live Supabase environment variables were configured.
 - Smoke-tested the deployed public page, admin login redirect, and magic-link request path.
 - Implemented Supabase-backed data access for spaces, guide sections, profiles, and bookings, with local seed fallback for unconfigured environments.

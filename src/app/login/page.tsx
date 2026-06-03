@@ -21,7 +21,7 @@ export default async function LoginPage({
       <div className="mx-auto max-w-md space-y-5">
         <div>
           <p className="text-sm font-semibold text-accent">Acceso</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-text">Solo miembors.</h1>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-text">Oficina Estudio</h1>
           <p className="mt-3 text-text-muted">
             Entra con tu correo.
           </p>
